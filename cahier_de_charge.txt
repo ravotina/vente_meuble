@@ -361,6 +361,10 @@ Pour adapter ce cahier des charges à ton entreprise, les premières information
 
 
 
+Antananarivo : livraison gratuite, dans une zone qui reste à délimiter.
+Faritra : dépôt gratuit chez le transporteur à Antananarivo ; le transport jusqu’à destination est payé par le client.
+Fabrication sur commande : acompte de 50 % avant fabrication, puis solde à la livraison, après montage si inclus, ou à réception en région.
+Solde en région : paiement directement à l’entreprise par Mobile Money, vérifié manuellement.
 
 
 
