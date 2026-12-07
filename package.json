@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run lint && npm run typecheck"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -20,5 +23,8 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.0",
     "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.14.0 <23"
   }
 }

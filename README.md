@@ -1,51 +1,78 @@
 # Vente et commande de meubles
 
-Projet Next.js avec App Router, React et TypeScript en mode strict.
-Cette première étape contient uniquement le socle du projet et la page de démarrage Next.js.
+Base Next.js App Router, React et TypeScript strict. Le projet contient encore la page de démarrage ; la boutique, les commandes, le back-office et Neon ne sont pas implémentés.
 
 ## Démarrer
 
+Utiliser Node.js 22 (minimum 22.14) et npm.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Ouvrir http://localhost:3000 et modifier `app/page.tsx`.
+Ouvrir http://localhost:3000. La page d'accueil se trouve dans `src/app/page.tsx`.
 
 ## Structure
 
 ```text
-app/
-  layout.tsx        Structure commune et métadonnées
-  page.tsx          Page de départ
-  globals.css       Styles globaux
-  page.module.css   Styles de la page
-public/             Images et fichiers statiques
-tsconfig.json       Configuration TypeScript
-next.config.mjs     Configuration Next.js
-eslint.config.mjs   Configuration ESLint
+src/
+  app/                 Routes, pages, layouts, styles et métadonnées Next.js
+    layout.tsx
+    page.tsx
+    globals.css
+    page.module.css
+    favicon.ico
+  components/          Composants réutilisables entre fonctionnalités
+  features/            Futurs domaines : catalogue, panier, commandes, comptes
+  lib/                 Futurs outils techniques et intégrations serveur
+  config/
+    site.ts            Nom et description du site
+public/                Ressources publiques
+.env.example           Exemple de configuration, sans secret
+.editorconfig          Encodage, indentation et fins de ligne
+.gitattributes         Normalisation des fichiers dans Git
+.node-version          Version majeure de Node.js
+eslint.config.mjs      Règles Next.js et TypeScript
+next.config.ts         Configuration Next.js typée
+tsconfig.json          TypeScript strict et alias @/*
+package.json           Dépendances et commandes
+package-lock.json      Versions verrouillées
 ```
 
-## Vérifier
+Les dossiers `components`, `features` et `lib` contiennent pour l'instant leurs conventions, sans fonctionnalités fictives.
 
-```bash
-npm run lint
-npm run build
-```
+## Conventions
 
-Après compilation, `npm start` démarre le serveur de production.
+- `@/` désigne `src/`, par exemple `@/config/site`.
+- Utiliser `.tsx` pour les composants avec JSX et `.ts` pour la logique et les types.
+- Respecter les noms réservés de Next.js : `page.tsx`, `layout.tsx`, `route.ts`.
+- Nommer les composants en PascalCase et leurs fichiers en kebab-case, par exemple `ProductCard` dans `product-card.tsx`.
+- Garder les composants serveur par défaut ; ajouter `"use client"` uniquement pour l'interactivité qui le nécessite.
+- Regrouper le code métier par fonctionnalité dans `src/features`. Déplacer un composant dans `src/components` lorsqu'il est partagé.
+- Garder les styles spécifiques près du composant avec les CSS Modules.
+- Les configurations, les fichiers `.env*` et `public/` restent à la racine.
+- Les futurs accès Neon et contrôles de permissions seront exécutés côté serveur. Un dossier `admin` ne constitue pas une protection.
 
-## Étapes suivantes
+## Commandes
 
-1. Configurer la base PostgreSQL chez Neon.
-2. Définir les meubles, variantes, stocks et commandes.
-3. Ajouter l'authentification et les permissions du back-office.
-4. Développer la boutique et le parcours de commande.
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run lint` | Vérification ESLint sans avertissement accepté |
+| `npm run lint:fix` | Corrections automatiques ESLint |
+| `npm run typecheck` | Génération des types Next.js et vérification TypeScript |
+| `npm run check` | ESLint puis vérification TypeScript |
+| `npm run build` | Compilation de production |
+| `npm start` | Démarrage après compilation |
 
-Neon n'est pas encore connecté. L'ancien `.env.local` est conservé localement, ignoré par Git et non utilisé par le code applicatif. Vérifier ses valeurs avant la future configuration.
+Aucune suite de tests métier n'est encore créée. Ajouter des tests avec les premières règles métier.
 
-## Nouveau dépôt Git
+## Environnement et Git
 
-Le dépôt local est indépendant de l'ancien historique. Aucun dépôt distant n'est associé.
-Créer ensuite un dépôt GitHub vide, sans README généré, puis suivre les commandes de connexion fournies par GitHub.
-Ne jamais ajouter `.env.local` au dépôt.
+Aucune variable n'est requise pour cette première page. `.env.example` prépare la configuration future.
+L'ancien `.env.local` est conservé et ignoré par Git ; ne pas l'écraser et vérifier ses valeurs avant de connecter Neon.
+`node_modules`, `.next`, le cache npm et les secrets sont exclus du dépôt.
+`next-env.d.ts` est généré par Next.js : ne pas le modifier manuellement.
+
+La publication GitHub est en attente de l'URL du nouveau dépôt. Aucun envoi n'est effectué par cette restructuration.
