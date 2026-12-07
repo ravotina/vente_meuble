@@ -1,0 +1,367 @@
+Cahier des charges — Vente et commande de meubles
+1. Présentation du projet
+Créer une plateforme permettant aux clients de découvrir des meubles, consulter leurs caractéristiques, passer commande et suivre leur livraison.
+
+L’entreprise disposera d’un back-office sécurisé pour gérer le catalogue, les stocks, les commandes, les paiements et les livraisons.
+
+Le projet devra pouvoir évoluer progressivement, sans imposer le développement de toutes les fonctionnalités dès la première version.
+2. Objectifs
+- Présenter les meubles avec des photos et des informations détaillées.
+- Permettre la prise de commandes en ligne.
+- Distinguer les meubles disponibles en stock de ceux fabriqués sur commande.
+- Centraliser le traitement des commandes.
+- Faciliter la communication entre les clients et l’entreprise.
+- Donner aux responsables une vue sur les ventes et les commandes en cours.
+
+
+3. Utilisateurs et permissions
+Profil	Accès principaux
+Visiteur	Consulter le catalogue, rechercher un meuble, préparer un panier
+Client	Commander, consulter ses commandes et gérer ses coordonnées
+Gestionnaire catalogue	Gérer les produits, les variantes, les photos et les stocks
+Gestionnaire commandes	Traiter les commandes et organiser les livraisons
+Administrateur	Gérer tous les modules, les comptes internes et les permissions
+
+
+Une même personne pourra cumuler plusieurs rôles. Les autorisations devront être vérifiées côté serveur.
+4. Périmètre de la première version
+La première version comprendra :
+- Une boutique adaptée aux téléphones et aux ordinateurs.
+- Un catalogue organisé par catégories.
+- Des fiches produits avec variantes.
+- Un panier et un parcours de commande.
+- Un compte client.
+- Un back-office.
+- Une gestion simple des stocks.
+- Un suivi des commandes et des livraisons.
+- Les notifications nécessaires à la confirmation des commandes.
+- Un mode de paiement défini avec l’entreprise(Mobile Money "capture pour la verification , ou ref" , ou espece).
+
+Les fonctionnalités plus avancées seront ajoutées dans des versions suivantes.
+
+5. Fonctionnalités de la boutique
+La boutique comportera six pages principales, accessibles depuis un menu commun. Elles partageront une identité visuelle, un en-tête et un pied de page cohérents, adaptés aux ordinateurs, tablettes et téléphones.
+
+Les fiches produits et les pages nécessaires aux achats compléteront ces six pages.
+5.1. Page d’accueil — /
+La page d’accueil présentera :
+- L’identité et l’activité de l’entreprise.
+- Un visuel principal mettant en valeur les meubles.
+- Une présentation courte des engagements de l’entreprise.
+- Des aperçus des catégories et des collections.
+- Des liens vers le catalogue, la sélection et les offres.
+- Des boutons permettant de découvrir les meubles ou de contacter l’entreprise.
+Son rôle sera d’orienter rapidement les visiteurs vers les autres pages, sans répéter leur contenu complet.
+
+5.2. Page catalogue — /catalogue
+Le catalogue permettra de :
+- Parcourir les catégories : salons, chambres, salles à manger, bureaux, rangements…
+- Rechercher un meuble par nom ou référence.
+- Filtrer les produits par catégorie, prix, matériau,plus récemment, couleur et disponibilité.
+- Trier les résultats par prix ou nouveauté.
+- Consulter les produits avec une pagination ou un chargement progressif.
+- Accéder à la fiche détaillée de chaque meuble.
+Chaque carte produit affichera au minimum une photo, le nom, le prix ou la mention « à partir de », ainsi que la disponibilité.
+
+Seuls les produits publiés seront visibles par les clients.
+5.3. Page « Notre sélection » — /selection
+Cette page présentera les meubles et collections mis en avant par l’entreprise :
+- Produits sélectionnés pour leur design, leur qualité ou leur usage.
+- Collections coordonnées pour aménager une pièce.
+- Suggestions d’associations de meubles.
+- Liens vers les fiches produits correspondantes.
+Le personnel autorisé pourra choisir les produits présentés et leur ordre d’affichage depuis le back-office.
+
+
+5.4. Page « Commande » — /commande
+Cette page permettra au client de finaliser sa commande de meubles.
+
+Elle comprendra :
+- Le récapitulatif des meubles sélectionnés : photos, noms, variantes, quantités et prix.
+- Un lien vers le panier pour modifier les articles.
+- La saisie des coordonnées du client.
+- La saisie de l’adresse de livraison ou le choix du retrait, si proposé.
+- Les informations utiles à la livraison : étage, ascenseur et contraintes d’accès.
+- Le choix du moyen de paiement parmi ceux disponibles.
+- L’affichage des délais estimés.
+- Le détail du montant total : articles, livraison, options et réductions éventuelles.
+- L’acceptation des conditions de vente.
+- Un bouton « Confirmer ma commande ».
+
+Le back-office permettra de gérer les produits concernés et de planifier les périodes de promotion. Les offres expirées ne devront plus être présentées comme actives.
+5.5. Page « Livraison et commandes » — /livraison-commandes
+Cette page expliquera :
+- Les étapes pour passer une commande.
+- La différence entre meubles en stock et meubles fabriqués sur commande.
+- Les délais estimés de préparation et de fabrication.
+- Les zones de livraison.
+- Les frais de livraison ou leur méthode de calcul.
+- Les possibilités de retrait.
+- Les conditions d’accès au lieu de livraison.
+- Les prestations de montage, si proposées.
+- Les modalités de suivi d’une commande.
+Cette page sera informative. La saisie et la confirmation d’une commande s’effectueront dans le parcours d’achat.
+
+
+5.6. Page contact — /contact
+La page contact comprendra :
+- Les coordonnées de l’entreprise.
+- Les horaires d’ouverture.
+- L’adresse et les indications d’accès, si un magasin ou showroom existe.
+- Les moyens de contact disponibles.
+- Un formulaire avec nom, coordonnées, sujet et message.
+- La possibilité d’indiquer une référence produit ou un numéro de commande.
+Une confirmation sera affichée après l’envoi du formulaire. Une demande de contact ou de devis ne constituera pas automatiquement une commande.
+5.7. Fiches produits — /produits/[slug]
+Chaque meuble disposera d’une page dédiée, accessible depuis le catalogue, la sélection, les nouveautés ou les offres.
+Information	Description
+Nom et référence	Identification du meuble
+Photos	Plusieurs vues du produit
+Description	Présentation, usages et caractéristiques
+Prix	Prix de la variante sélectionnée et devise
+Dimensions	Largeur, hauteur et profondeur, avec unités
+Matériaux	Bois, métal, tissu et autres composants
+Variantes	Couleur, finition, dimensions ou revêtement
+Disponibilité	En stock, sur commande ou indisponible
+Délai	Délai estimé de préparation ou de fabrication
+Livraison	Conditions, zones et éventuels frais
+Montage	Nécessaire, inclus ou proposé en option
+Entretien	Conseils d’utilisation et de nettoyage
+
+
+
+
+La fiche permettra de sélectionner une variante et une quantité, puis d’ajouter le meuble au panier lorsqu’il est disponible à la commande.
+
+Pour les meubles nécessitant un devis, un bouton « Demander un devis » remplacera l’achat direct.
+
+Les prix, les photos et la disponibilité devront correspondre à la variante sélectionnée.
+
+
+
+Un client ne pourra accéder qu’à ses propres informations.
+6. Particularités des commandes de meubles
+6.1. Meubles en stock
+- Disponibilité suivie par variante.
+- Contrôle de la quantité disponible avant validation.
+- Réservation ou diminution du stock selon une règle définie.
+- Libération du stock réservé en cas d’expiration ou d’annulation.
+La gestion devra éviter que deux commandes simultanées achètent la dernière unité disponible.
+6.2. Meubles fabriqués sur commande
+Ces produits devront afficher clairement :
+- Leur caractère « fabriqué sur commande ».
+- Les options proposées.
+- Le délai estimé.
+- Les conditions de validation.
+- Les modalités de paiement ou d’acompte, si retenues.
+À préciser : les meubles fabriqués sur commande seront-ils achetables directement ou soumis à validation de l’entreprise ?
+6.3. Meubles sur mesure
+Une évolution pourra proposer une demande de devis contenant :
+- Le type de meuble.
+- Les dimensions souhaitées.
+- Les matériaux et finitions.
+- Une description du besoin.
+- Des photos ou documents de référence.
+- Les coordonnées du demandeur.
+Une demande de devis sera distincte d’une commande : elle ne deviendra une commande qu’après acceptation des conditions proposées.
+7. Back-office
+7.1. Tableau de bord
+Le tableau de bord affichera notamment :
+- Les nouvelles commandes.
+- Les commandes à préparer.
+- Les paiements en attente.
+- Les livraisons à organiser.
+- Les produits avec un stock faible.
+- Les montants commandés et encaissés, présentés séparément.
+7.2. Gestion du catalogue
+Les utilisateurs autorisés pourront :
+- Créer, modifier, publier et archiver un produit.
+- Gérer les catégories.
+- Ajouter et organiser les photos.
+- Définir les variantes et leurs références.
+- Modifier les prix.
+- Définir le mode de disponibilité.
+- Renseigner les dimensions et les délais.
+L’archivage d’un produit ne devra pas supprimer les informations des anciennes commandes.
+7.3. Gestion des stocks
+Le back-office permettra de :
+- Consulter le stock physique, réservé et disponible.
+- Enregistrer une entrée ou une sortie.
+- Corriger une quantité avec un motif.
+- Consulter l’historique des mouvements.
+- Définir un seuil d’alerte.
+Pour la première version, la gestion pourra être limitée à un seul lieu de stockage, à confirmer.
+7.4. Gestion des commandes
+Le personnel autorisé pourra :
+- Rechercher une commande.
+- Filtrer par date, client et statut.
+- Consulter les articles, les coordonnées et les montants.
+- Confirmer ou refuser une commande selon les règles retenues.
+- Modifier son état de traitement.
+- Ajouter des notes internes.
+- Organiser une livraison.
+- Enregistrer une annulation et son motif.
+- Consulter l’historique des actions.
+Les notes internes ne seront jamais visibles par le client.
+7.5. Gestion des clients
+Le back-office permettra de consulter :
+- Les coordonnées nécessaires au service.
+- L’historique des commandes.
+- Les demandes en cours.
+L’accès à ces données dépendra du rôle de l’utilisateur interne.
+8. Statuts et règles de gestion
+Les états de commande, de paiement et de livraison seront séparés.
+Domaine	Exemples de statuts
+Commande	En attente, confirmée, en préparation, en fabrication, terminée, annulée
+Paiement	En attente, partiel, payé, échoué, partiellement remboursé, remboursé
+Livraison	À organiser, planifiée, en cours, livrée, échec de livraison
+
+
+Les transitions autorisées devront être définies. Par exemple, une commande annulée ne pourra pas être marquée comme livrée sans traitement explicite.
+
+Règles essentielles :
+- Chaque commande possède un numéro unique.
+- Les prix, variantes et caractéristiques achetés sont conservés dans la commande.
+- Une modification ultérieure du catalogue ne change pas les commandes existantes.
+- Le montant total est calculé côté serveur.
+- Un double clic ou une notification de paiement répétée ne doit pas créer de doublon.
+- Les opérations sensibles sont historisées.
+9. Paiements
+Les moyens de paiement seront choisis selon le pays, la devise et les prestataires disponibles.
+
+Options à étudier :
+- Paiement en ligne.
+- Mobile Money.
+- Virement bancaire.
+- Paiement au retrait ou à la livraison.
+- Acompte puis règlement du solde.
+Pour chaque mode retenu, il faudra définir :
+- Le moment où la commande est confirmée.
+- La durée de réservation du stock.
+- La gestion des échecs et des paiements en attente.
+- Les règles d’annulation et de remboursement.
+Pour un paiement en ligne, la confirmation devra être vérifiée côté serveur auprès du prestataire. Le simple retour du client sur une page « paiement réussi » ne suffira pas.
+10. Livraison et retrait
+La livraison pourra dépendre :
+- De la zone géographique.
+- Du volume ou du poids des meubles.
+- Du nombre d’articles.
+- Des contraintes d’accès.
+- D’une prestation de montage.
+Le formulaire pourra recueillir les informations utiles : étage, ascenseur, accès au bâtiment et personne à contacter.
+
+À préciser :
+- Zones desservies.
+- Méthode de calcul des frais.
+- Possibilité de retrait.
+- Gestion des livraisons partielles.
+- Montage proposé ou non.
+11. Notifications
+Prévoir des notifications pour :
+- La réception d’une commande.
+- La confirmation ou le refus.
+- La réception d’un paiement.
+- La préparation ou la fabrication.
+- La planification de la livraison.
+- L’annulation.
+L’email pourra constituer le premier canal. SMS et WhatsApp pourront être ajoutés selon les besoins et les services disponibles.
+
+Un échec d’envoi de notification ne devra pas annuler une commande correctement enregistrée.
+12. Exigences techniques
+Élément	Orientation retenue
+Application	Next.js avec App Router
+Langage	TypeScript en mode strict
+Interface	shadcn/ui et Tailwind CSS
+Base de données	PostgreSQL chez Neon
+Architecture	Next.js côté serveur vers Neon
+Organisation	Code dans src/, fonctionnalités regroupées par domaine
+Versionnement	Git et GitHub
+Hébergement	À confirmer
+Images produits	Stockage de fichiers à sélectionner
+Authentification	Solution à sélectionner
+Paiement	Prestataire à sélectionner
+Emails	Service à sélectionner
+
+
+Les images seront conservées dans un stockage adapté ; la base conservera leurs références et leurs métadonnées.
+
+Les environnements de développement, de préproduction et de production devront être séparés. Les évolutions du schéma de données devront être versionnées.
+13. Qualité et sécurité
+Le site devra prévoir :
+- Une interface utilisable sur mobile, tablette et ordinateur.
+- Des formulaires avec des messages d’erreur compréhensibles.
+- Une navigation au clavier et des libellés accessibles.
+- Des images optimisées.
+- Des pages produits adaptées au référencement.
+- Une validation des données côté serveur.
+- Une protection des comptes et des opérations sensibles.
+- Une limitation des tentatives abusives.
+- Des secrets exclus du code public et de Git.
+- Des journaux techniques sans mots de passe ni données de paiement sensibles.
+- Une stratégie de sauvegarde et des essais de restauration.
+- Une surveillance des erreurs en production.
+Les objectifs chiffrés de performance et de disponibilité seront fixés après estimation du trafic, du catalogue et du budget.
+
+Les conditions de vente, la confidentialité, les retours et les obligations applicables devront être définis selon le pays d’exploitation.
+14. Principales données à prévoir
+- Utilisateurs et rôles.
+- Adresses.
+- Catégories.
+- Produits.
+- Variantes.
+- Photos et documents.
+- Stocks et mouvements.
+- Paniers.
+- Commandes et lignes de commande.
+- Paiements et remboursements.
+- Livraisons.
+- Historique des changements de statut.
+- Demandes de devis, si retenues.
+Le schéma détaillé sera établi après validation des règles de commande, de stock et de paiement.
+15. Critères de validation de la première version
+La version sera considérée comme prête lorsque les scénarios suivants seront vérifiés :
+1. Un client trouve un meuble et sélectionne une variante.
+2. Le panier affiche les bonnes quantités et les bons montants.
+3. Une commande valide reçoit un numéro unique.
+4. Une commande invalide est refusée avec un message clair.
+5. Une quantité indisponible ne peut pas être vendue.
+6. Deux commandes simultanées ne provoquent pas de survente.
+7. Les notifications répétées du prestataire ne doublent pas les paiements.
+8. Le client retrouve sa commande dans son compte.
+9. Un gestionnaire autorisé peut traiter la commande.
+10. Un client ne peut pas consulter la commande d’un autre.
+11. Une modification du prix produit ne modifie pas une ancienne commande.
+12. Les parcours essentiels fonctionnent sur mobile.
+13. Les données nécessaires peuvent être restaurées depuis une sauvegarde.
+16. Étapes de réalisation
+Étape	Résultat attendu
+1. Cadrage	Validation du périmètre et des règles métier
+2. Conception	Parcours clients et maquettes boutique/back-office
+3. Données et accès	Base Neon, migrations, authentification et rôles
+4. Catalogue	Produits, variantes, photos et stocks
+5. Commandes	Panier, validation et suivi
+6. Paiement et livraison	Intégrations et traitement des commandes
+7. Recette	Tests fonctionnels, sécurité et corrections
+8. Mise en ligne	Déploiement, surveillance et documentation
+
+
+Le calendrier et le budget seront estimés après validation du périmètre.
+17. Évolutions possibles
+- Favoris et listes d’envies.
+- Avis clients.
+- Codes promotionnels.
+- Devis et meubles sur mesure.
+- Gestion de plusieurs dépôts.
+- Gestion des fournisseurs et des achats.
+- Programme de fidélité.
+- Plusieurs langues et devises.
+- Visualisation 3D ou réalité augmentée.
+- Application mobile.
+Pour adapter ce cahier des charges à ton entreprise, les premières informations à préciser sont : le pays et la devise, les modes de paiement, les zones de livraison, et si tu vends des meubles en stock, sur commande ou les deux.
+
+
+
+
+
+
+Référence pour l’expérience de vente : la boutique s’inspirera de Nike pour la mise en valeur des collections, la navigation dans le catalogue et la présentation des produits. Cette approche sera adaptée aux meubles, avec une attention particulière aux dimensions, aux matériaux, aux variantes, aux délais et aux contraintes de livraison.
