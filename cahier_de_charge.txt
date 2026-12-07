@@ -1,4 +1,6 @@
 Cahier des charges — Vente et commande de meubles
+Version mise à jour le 7 décembre 2026
+
 1. Présentation du projet
 Créer une plateforme permettant aux clients de découvrir des meubles, consulter leurs caractéristiques, passer commande et suivre leur livraison.
 
@@ -35,7 +37,11 @@ La première version comprendra :
 - Une gestion simple des stocks.
 - Un suivi des commandes et des livraisons.
 - Les notifications nécessaires à la confirmation des commandes.
-- Un mode de paiement défini avec l’entreprise(Mobile Money "capture pour la verification , ou ref" , ou espece).
+- Madagascar ; prix en ariary (MGA).
+- Meubles en stock et fabriqués sur commande.
+- Compte et téléphone obligatoires pour commander.
+- Mobile Money vérifié manuellement (référence ou capture) et espèces.
+- Fabrication : acompte de 50 % avant fabrication et solde selon la section 9.
 
 Les fonctionnalités plus avancées seront ajoutées dans des versions suivantes.
 
@@ -49,7 +55,7 @@ La page d’accueil présentera :
 - Un visuel principal mettant en valeur les meubles.
 - Une présentation courte des engagements de l’entreprise.
 - Des aperçus des catégories et des collections.
-- Des liens vers le catalogue, la sélection et les offres.
+- Des liens vers le catalogue et la sélection.
 - Des boutons permettant de découvrir les meubles ou de contacter l’entreprise.
 Son rôle sera d’orienter rapidement les visiteurs vers les autres pages, sans répéter leur contenu complet.
 
@@ -57,7 +63,7 @@ Son rôle sera d’orienter rapidement les visiteurs vers les autres pages, sans
 Le catalogue permettra de :
 - Parcourir les catégories : salons, chambres, salles à manger, bureaux, rangements…
 - Rechercher un meuble par nom ou référence.
-- Filtrer les produits par catégorie, prix, matériau,plus récemment, couleur et disponibilité.
+- Filtrer les produits par catégorie, prix, matériau, couleur et disponibilité.
 - Trier les résultats par prix ou nouveauté.
 - Consulter les produits avec une pagination ou un chargement progressif.
 - Accéder à la fiche détaillée de chaque meuble.
@@ -88,7 +94,9 @@ Elle comprendra :
 - L’acceptation des conditions de vente.
 - Un bouton « Confirmer ma commande ».
 
-Le back-office permettra de gérer les produits concernés et de planifier les périodes de promotion. Les offres expirées ne devront plus être présentées comme actives.
+Le serveur vérifie le compte client, le téléphone, les prix et les disponibilités. Il crée un numéro de commande unique.
+Les échéances et les frais régionaux non inclus sont présentés avant confirmation.
+Une capture ne valide pas automatiquement le paiement.
 5.5. Page « Livraison et commandes » — /livraison-commandes
 Cette page expliquera :
 - Les étapes pour passer une commande.
@@ -113,7 +121,7 @@ La page contact comprendra :
 - La possibilité d’indiquer une référence produit ou un numéro de commande.
 Une confirmation sera affichée après l’envoi du formulaire. Une demande de contact ou de devis ne constituera pas automatiquement une commande.
 5.7. Fiches produits — /produits/[slug]
-Chaque meuble disposera d’une page dédiée, accessible depuis le catalogue, la sélection, les nouveautés ou les offres.
+Chaque meuble disposera d’une page dédiée, accessible depuis le catalogue ou la sélection.
 Information	Description
 Nom et référence	Identification du meuble
 Photos	Plusieurs vues du produit
@@ -128,18 +136,27 @@ Livraison	Conditions, zones et éventuels frais
 Montage	Nécessaire, inclus ou proposé en option
 Entretien	Conseils d’utilisation et de nettoyage
 
-
-
-
 La fiche permettra de sélectionner une variante et une quantité, puis d’ajouter le meuble au panier lorsqu’il est disponible à la commande.
 
 Pour les meubles nécessitant un devis, un bouton « Demander un devis » remplacera l’achat direct.
 
 Les prix, les photos et la disponibilité devront correspondre à la variante sélectionnée.
 
+5.8. Panier — /panier
+Ajouter une variante, modifier les quantités ou supprimer des articles.
+Afficher le mode choisi (stock ou fabrication), les prix estimatifs et les montants.
+Recalculer prix et disponibilités à la commande ; le panier seul ne réserve pas de stock.
+Le traitement des paniers mixtes stock/fabrication reste à définir.
 
+5.9. Passage de commande
+Le parcours est décrit en section 5.4, sur la même page /commande.
+Compte client et téléphone obligatoires. Création de commande et validation de paiement sont distinctes.
 
-Un client ne pourra accéder qu’à ses propres informations.
+5.10. Compte client
+Consulter ses coordonnées, commandes, échéances, paiements et livraisons.
+Transmettre une référence Mobile Money ou un justificatif par un accès protégé.
+Un client ne peut accéder qu'à ses propres informations et justificatifs.
+Téléphone + mot de passe et email facultatif : proposition à confirmer, tout comme la vérification du téléphone.
 6. Particularités des commandes de meubles
 6.1. Meubles en stock
 - Disponibilité suivie par variante.
@@ -148,13 +165,11 @@ Un client ne pourra accéder qu’à ses propres informations.
 - Libération du stock réservé en cas d’expiration ou d’annulation.
 La gestion devra éviter que deux commandes simultanées achètent la dernière unité disponible.
 6.2. Meubles fabriqués sur commande
-Ces produits devront afficher clairement :
-- Leur caractère « fabriqué sur commande ».
-- Les options proposées.
-- Le délai estimé.
-- Les conditions de validation.
-- Les modalités de paiement ou d’acompte, si retenues.
-À préciser : les meubles fabriqués sur commande seront-ils achetables directement ou soumis à validation de l’entreprise ?
+Afficher options, délais estimés et modalités 50/50.
+La fabrication exige un acompte de 50 % effectivement vérifié.
+Le solde est réglé à livraison, après montage inclus ou à réception régionale, selon la section 9.
+Validation commerciale, base du 50 %, arrondis et annulations restent à préciser.
+
 6.3. Meubles sur mesure
 Une évolution pourra proposer une demande de devis contenant :
 - Le type de meuble.
@@ -227,35 +242,51 @@ Règles essentielles :
 - Un double clic ou une notification de paiement répétée ne doit pas créer de doublon.
 - Les opérations sensibles sont historisées.
 9. Paiements
-Les moyens de paiement seront choisis selon le pays, la devise et les prestataires disponibles.
+9.1. Moyens retenus
+Mobile Money avec référence ou capture, vérifié manuellement ; espèces après encaissement.
+Carte bancaire, virement et intégration automatique opérateur sont hors périmètre initial.
 
-Options à étudier :
-- Paiement en ligne.
-- Mobile Money.
-- Virement bancaire.
-- Paiement au retrait ou à la livraison.
-- Acompte puis règlement du solde.
-Pour chaque mode retenu, il faudra définir :
-- Le moment où la commande est confirmée.
-- La durée de réservation du stock.
-- La gestion des échecs et des paiements en attente.
-- Les règles d’annulation et de remboursement.
-Pour un paiement en ligne, la confirmation devra être vérifiée côté serveur auprès du prestataire. Le simple retour du client sur une page « paiement réussi » ne suffira pas.
+9.2. Fabrication sur commande
+- 50 % d'acompte avant fabrication, après vérification effective de l'encaissement.
+- 50 % de solde à la livraison chez le client.
+- Lorsque le montage est inclus, solde après montage chez le client.
+- Pour Faritra, solde à réception du meuble auprès du transporteur, versé directement
+  à l'entreprise par Mobile Money. Le transporteur n'encaisse pas ce solde.
+Base de calcul du 50 % (meubles ou total avec prestations) et arrondi à définir.
+Ne pas appliquer automatiquement cette règle aux produits en stock ou aux paniers mixtes.
+
+9.3. Vérification
+Une capture ou une référence est une déclaration à vérifier sur le compte de l'entreprise.
+États : soumis, en vérification, vérifié, rejeté.
+Historiser montant confirmé, validateur, date et motif de rejet.
+Seuls les encaissements vérifiés comptent dans le montant payé.
+Afficher « acompte reçu », « solde à régler » et « entièrement payé » selon les sommes effectivement vérifiées.
+Empêcher le double encaissement d'une même transaction et la double validation.
+Les justificatifs restent privés, séparés des photos publiques du catalogue.
+Pour les espèces, le personnel autorisé confirme la réception effective de l'argent.
+
+9.4. Points ouverts
+Opérateurs, comptes destinataires, lieux de paiement espèces, règles stock et paniers mixtes,
+délais de paiement, annulations, remboursements et gestion des impayés après réception.
+
 10. Livraison et retrait
-La livraison pourra dépendre :
-- De la zone géographique.
-- Du volume ou du poids des meubles.
-- Du nombre d’articles.
-- Des contraintes d’accès.
-- D’une prestation de montage.
-Le formulaire pourra recueillir les informations utiles : étage, ascenseur, accès au bâtiment et personne à contacter.
+10.1. Antananarivo
+Livraison gratuite dans une zone restant à délimiter.
+Adresse, téléphone, repères et contraintes d'accès requis.
+Préciser avant commande si le montage est inclus et à quelles conditions.
 
-À préciser :
-- Zones desservies.
-- Méthode de calcul des frais.
-- Possibilité de retrait.
-- Gestion des livraisons partielles.
-- Montage proposé ou non.
+10.2. Régions — Faritra
+Dépôt gratuit chez le transporteur à Antananarivo vers la région et le point de réception convenus.
+Le client paie au transporteur le trajet jusqu'à destination.
+Ces frais sont distincts du total encaissé par l'entreprise et sont annoncés comme non inclus.
+Si le tarif est inconnu, le signaler ; ne pas afficher un montant de zéro.
+Conserver transporteur, destination, référence de colis si disponible, date de dépôt et réception.
+Distinguer « remis au transporteur » et « reçu par le client ».
+Solde de fabrication : Mobile Money directement à l'entreprise à réception, puis vérification.
+
+10.3. Points ouverts
+Zone locale, retrait au magasin, livraisons partielles, montage et incidents de transport.
+
 11. Notifications
 Prévoir des notifications pour :
 - La réception d’une commande.
@@ -264,7 +295,8 @@ Prévoir des notifications pour :
 - La préparation ou la fabrication.
 - La planification de la livraison.
 - L’annulation.
-L’email pourra constituer le premier canal. SMS et WhatsApp pourront être ajoutés selon les besoins et les services disponibles.
+Le suivi reste accessible depuis le compte client. Le canal externe reste à choisir : SMS, WhatsApp ou email si renseigné.
+Seul le téléphone a été confirmé obligatoire ; aucun service de notification n'est encore configuré.
 
 Un échec d’envoi de notification ne devra pas annuler une commande correctement enregistrée.
 12. Exigences techniques
@@ -277,10 +309,10 @@ Architecture	Next.js côté serveur vers Neon
 Organisation	Code dans src/, fonctionnalités regroupées par domaine
 Versionnement	Git et GitHub
 Hébergement	À confirmer
-Images produits	Stockage de fichiers à sélectionner
+Images produits	Cloudinary : orientation technique ; intégration à réaliser
 Authentification	Solution à sélectionner
-Paiement	Prestataire à sélectionner
-Emails	Service à sélectionner
+Paiement	Mobile Money manuel et espèces ; opérateurs et comptes à préciser
+Notifications	Canal et service à sélectionner
 
 
 Les images seront conservées dans un stockage adapté ; la base conservera leurs références et leurs métadonnées.
@@ -317,7 +349,8 @@ Les conditions de vente, la confidentialité, les retours et les obligations app
 - Livraisons.
 - Historique des changements de statut.
 - Demandes de devis, si retenues.
-Le schéma détaillé sera établi après validation des règles de commande, de stock et de paiement.
+Modèle de conception : docs/modele_donnees.txt. Relations : docs/modele_donnees.mmd.
+Les décisions ouvertes devront être résolues avant les migrations concernées.
 15. Critères de validation de la première version
 La version sera considérée comme prête lorsque les scénarios suivants seront vérifiés :
 1. Un client trouve un meuble et sélectionne une variante.
@@ -326,13 +359,20 @@ La version sera considérée comme prête lorsque les scénarios suivants seront
 4. Une commande invalide est refusée avec un message clair.
 5. Une quantité indisponible ne peut pas être vendue.
 6. Deux commandes simultanées ne provoquent pas de survente.
-7. Les notifications répétées du prestataire ne doublent pas les paiements.
+7. Une référence Mobile Money soumise ou validée plusieurs fois ne double pas l'encaissement.
 8. Le client retrouve sa commande dans son compte.
 9. Un gestionnaire autorisé peut traiter la commande.
 10. Un client ne peut pas consulter la commande d’un autre.
 11. Une modification du prix produit ne modifie pas une ancienne commande.
 12. Les parcours essentiels fonctionnent sur mobile.
 13. Les données nécessaires peuvent être restaurées depuis une sauvegarde.
+14. La fabrication ne démarre pas avant vérification de l'acompte.
+15. Le solde est exigible à livraison, après montage inclus ou à réception en région.
+16. Le dépôt transporteur est distinct de la réception par le client.
+17. Les frais du transporteur régional sont explicitement non inclus.
+18. Les justificatifs privés sont inaccessibles aux autres clients.
+19. Deux validations concurrentes ne doublent pas le paiement.
+20. Un compte et un téléphone sont exigés pour commander.
 16. Étapes de réalisation
 Étape	Résultat attendu
 1. Cadrage	Validation du périmètre et des règles métier
@@ -357,15 +397,16 @@ Le calendrier et le budget seront estimés après validation du périmètre.
 - Plusieurs langues et devises.
 - Visualisation 3D ou réalité augmentée.
 - Application mobile.
-Pour adapter ce cahier des charges à ton entreprise, les premières informations à préciser sont : le pays et la devise, les modes de paiement, les zones de livraison, et si tu vends des meubles en stock, sur commande ou les deux.
-
-
-
-Antananarivo : livraison gratuite, dans une zone qui reste à délimiter.
-Faritra : dépôt gratuit chez le transporteur à Antananarivo ; le transport jusqu’à destination est payé par le client.
-Fabrication sur commande : acompte de 50 % avant fabrication, puis solde à la livraison, après montage si inclus, ou à réception en région.
-Solde en région : paiement directement à l’entreprise par Mobile Money, vérifié manuellement.
-
-
+18. Décisions encore ouvertes
+- Zone exacte de gratuité à Antananarivo.
+- Retrait au magasin et lieux d'encaissement des espèces.
+- Paiement des meubles en stock et traitement des paniers mixtes.
+- Base du 50 %, précision monétaire et arrondis.
+- Durée des réservations, échéances, annulations, remboursements et impayés.
+- Conditions de montage selon la destination.
+- Authentification, récupération de compte et vérification du téléphone.
+- Opérateurs Mobile Money, comptes destinataires et contrôle des références.
+- Canal de notification et conservation des justificatifs.
+- Confirmation d'un stock unique et du périmètre des livraisons partielles.
 
 Référence pour l’expérience de vente : la boutique s’inspirera de Nike pour la mise en valeur des collections, la navigation dans le catalogue et la présentation des produits. Cette approche sera adaptée aux meubles, avec une attention particulière aux dimensions, aux matériaux, aux variantes, aux délais et aux contraintes de livraison.

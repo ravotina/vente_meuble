@@ -1,0 +1,242 @@
+MODÈLE DE DONNÉES — VENTE ET COMMANDE DE MEUBLES
+Version de conception du 7 décembre 2026
+Statut : proposition avant SQL et migrations. Aucune base n'est créée par ce document.
+Référence métier : cahier_de_charge.txt. Diagramme : modele_donnees.mmd.
+
+1. CONVENTIONS PROPOSÉES
+- PostgreSQL chez Neon ; identifiants UUID ; dates avec fuseau (timestamptz).
+- Noms techniques en anglais snake_case ; interface utilisateur en français.
+- Sommes exactes en numeric, jamais en nombres flottants. Devise MGA en V1.
+- Proposition : montants en ariary entiers (numeric(18,0)). À confirmer avant SQL.
+- Si un total est impair, proposition d'arrondir l'acompte à l'ariary supérieur puis de calculer le solde par différence. La somme reste exactement le total.
+- Téléphones normalisés au format international +261 ; unicité du numéro de compte.
+- Un numéro obligatoire n'est pas nécessairement un numéro vérifié. phone_verified_at reste vide tant qu'une vérification n'a pas eu lieu.
+- created_at et updated_at sur les entités modifiables ; historique séparé des opérations sensibles.
+- Les champs et contraintes ci-dessous sont conceptuels ; le choix de l'authentification précédera ses migrations.
+
+2. COMPTES ET AUTORISATIONS
+users
+  id, phone UNIQUE NOT NULL, phone_verified_at, name, email facultatif, status.
+  Le compte est obligatoire pour commander.
+roles
+  id, code UNIQUE : customer, catalog_manager, order_manager, administrator.
+user_roles
+  user_id -> users, role_id -> roles ; paire UNIQUE.
+  Un utilisateur peut cumuler plusieurs rôles.
+addresses
+  id, user_id -> users, recipient_name, phone, region, city, district,
+  address_lines, landmarks, floor, elevator, access_notes.
+  Les commandes copient leurs coordonnées : modifier une adresse ne modifie pas une commande passée.
+Authentification
+  Les tables sessions, identifiants et récupération seront définies avec la solution retenue.
+  Ne pas inventer dès maintenant une table de mots de passe ; aucun mot de passe en clair.
+  Téléphone + mot de passe et email facultatif : proposition à confirmer.
+
+3. CATALOGUE
+categories
+  id, parent_id -> categories facultatif, name, slug UNIQUE, sort_order, is_active.
+products
+  id, category_id -> categories, name, slug UNIQUE, description, material,
+  care_instructions, assembly_information, publication_status, archived_at.
+product_variants
+  id, product_id -> products, sku UNIQUE, label, color, finish, material_override,
+  width_mm, height_mm, depth_mm, price_mga, lead_time_days, is_active.
+  Valeurs positives pour dimensions et prix ; délai non négatif.
+  Même un meuble sans choix commercial possède une variante.
+variant_fulfillment_modes
+  variant_id -> product_variants, mode : stock ou made_to_order ; paire UNIQUE.
+  Une variante peut être vendue dans les deux modes si l'entreprise le propose.
+  Le mode choisi est figé sur chaque ligne de commande.
+product_images
+  id, product_id -> products, variant_id facultatif -> product_variants,
+  cloudinary_public_id UNIQUE, resource_type, delivery_type, version,
+  width, height, alt_text, sort_order.
+  Une image liée à une variante doit appartenir au même produit.
+collections
+  id, name, slug UNIQUE, description, publication_status, sort_order.
+collection_products
+  collection_id -> collections, product_id -> products, sort_order ; paire UNIQUE.
+  Alimente « Notre sélection » et les collections coordonnées.
+
+4. PANIER
+carts
+  id, user_id facultatif -> users, guest_token_hash facultatif, expires_at.
+  Proposition : panier visiteur possible ; connexion exigée à la validation.
+cart_items
+  id, cart_id -> carts, variant_id -> product_variants, fulfillment_mode, quantity.
+  Quantité entière positive ; unicité cart_id + variant_id + fulfillment_mode.
+  Le panier ne réserve pas le stock ; les prix sont recalculés au passage de commande.
+
+5. COMMANDES
+orders
+  id, order_number UNIQUE, user_id -> users NOT NULL, currency = MGA,
+  status, idempotency_key UNIQUE, subtotal_mga, discount_mga,
+  assembly_fee_mga, seller_delivery_fee_mga, total_mga,
+  customer_name_snapshot, customer_phone_snapshot, terms_version, accepted_at.
+  Une clé de confirmation rejouée renvoie la même commande.
+order_items
+  id, order_id -> orders, variant_id -> product_variants,
+  sku_snapshot, name_snapshot, options_snapshot, dimensions_snapshot,
+  fulfillment_mode, quantity, unit_price_mga, discount_mga, line_total_mga,
+  lead_time_snapshot, assembly_included.
+  Les libellés, prix et options achetés ne suivent plus les modifications du catalogue.
+order_delivery_details
+  order_id -> orders UNIQUE, mode (local_delivery ou regional_carrier),
+  recipient_name_snapshot, phone_snapshot, address_snapshot, region_snapshot,
+  carrier_name_snapshot facultatif, destination_agency_snapshot facultatif,
+  assembly_included, carrier_cost_paid_by_customer,
+  carrier_cost_status (unknown ou estimated ou confirmed), carrier_cost_mga facultatif.
+  Frais transporteur inconnus = NULL, jamais 0 par défaut.
+  Les frais régionaux payés au transporteur sont distincts du total encaissé par l'entreprise.
+order_status_history
+  id, order_id -> orders, previous_status, new_status, actor_id -> users,
+  reason, created_at ; écritures conservées.
+order_notes
+  id, order_id -> orders, author_id -> users, body, created_at.
+  Notes internes : jamais exposées aux clients.
+  Archiver les produits ; ne pas supprimer en cascade les commandes.
+
+6. STOCK ET FABRICATION
+inventory
+  variant_id -> product_variants UNIQUE, on_hand, reserved, low_stock_threshold.
+  CHECK proposé : on_hand >= 0 ; reserved >= 0 ; reserved <= on_hand.
+  available = on_hand - reserved ; un seul lieu de stockage proposé pour la V1.
+stock_reservations
+  id, order_item_id -> order_items, quantity, status, expires_at.
+  Réserver uniquement les lignes en stock. Durée à décider.
+stock_movements
+  id, variant_id -> product_variants, order_item_id facultatif -> order_items,
+  actor_id -> users facultatif, quantity_delta, reserved_delta, reason,
+  operation_key UNIQUE, created_at.
+  Les compteurs et le journal sont modifiés dans la même transaction.
+production_jobs
+  id, order_item_id -> order_items, status, planned_start_at,
+  estimated_completion_at, started_at, completed_at.
+  Un lancement de fabrication exige que l'acompte applicable soit effectivement vérifié.
+  Une ligne fabriquée sur commande ne consomme pas le stock de meubles finis lors de sa réservation.
+
+CONCURRENCE
+  Créer la commande, ses lignes et les réservations dans une transaction.
+  Verrouiller les stocks dans un ordre stable ou utiliser une mise à jour conditionnelle.
+  Si une quantité manque, annuler toute la transaction.
+  Libération, expiration et consommation des réservations : une seule fois,
+  contrôlée par le statut de réservation et une clé d'opération unique.
+  Ne pas garder une transaction ouverte pendant un upload ou un appel réseau.
+
+7. ÉCHÉANCES ET PAIEMENTS
+payment_installments
+  id, order_id -> orders, kind (deposit, balance ou full), amount_due_mga,
+  due_event (before_production, delivery, assembly_completed ou regional_receipt).
+  Pour une commande entièrement fabriquée sur commande : 50 % + solde de 50 %.
+  Les remboursements et remises doivent conserver un historique du plan initial.
+  Base du 50 %, arrondis, paiement des produits en stock et paniers mixtes : décisions ouvertes.
+payments
+  id, order_id -> orders, method (mobile_money ou cash),
+  status (submitted, under_review, verified ou rejected),
+  declared_amount_mga, verified_amount_mga facultatif,
+  operator facultatif, recipient_account facultatif, submitted_reference facultative,
+  verified_reference facultative, submitted_by -> users,
+  verified_by facultatif -> users, verified_at facultatif, rejection_reason facultatif,
+  idempotency_key UNIQUE.
+payment_evidence
+  id, payment_id -> payments, private_asset_id, uploaded_by -> users,
+  mime_type, size_bytes, created_at.
+  Mobile Money exige au moins une référence ou un justificatif.
+  Preuve privée : accès autorisé au propriétaire et aux gestionnaires concernés uniquement.
+  Cloudinary public_id ne suffit pas à protéger un fichier : stockage authentifié
+  et délivrance après contrôle serveur, ou stockage privé séparé à sélectionner.
+payment_allocations
+  id, payment_id -> payments, installment_id -> payment_installments, amount_mga.
+  Relie un encaissement aux échéances ; elles doivent appartenir à la même commande.
+  Une allocation ne peut dépasser ni le paiement vérifié ni le reste dû de l'échéance.
+refunds
+  id, payment_id -> payments, amount_mga, status, reason,
+  processed_by -> users facultatif, processed_at facultatif, external_reference facultative.
+  Total remboursé confirmé <= montant vérifié ; l'affectation aux échéances
+  remboursées doit être tracée lors de l'implémentation.
+
+VÉRIFICATION MANUELLE
+  Une capture ou une référence constitue une déclaration, pas une preuve d'encaissement.
+  Le gestionnaire vérifie le compte Mobile Money de l'entreprise, le montant et la transaction.
+  Unicité de transaction vérifiée sur opérateur + compte destinataire + référence normalisée,
+  selon la portée réelle des références à valider avec l'opérateur.
+  Conserver les déclarations rejetées ; elles ne bloquent pas indéfiniment une référence légitime.
+  Vérification, allocations et journalisation sont atomiques ; double validation sans double encaissement.
+  Le montant payé et le solde sont calculés à partir des encaissements vérifiés et remboursements confirmés.
+  « Acompte reçu » = échéance d'acompte couverte, pas simplement un premier paiement quelconque.
+  Le paiement espèces est confirmé par un gestionnaire après encaissement effectif.
+  Solde régional : Mobile Money directement à l'entreprise à réception, sans encaissement par le transporteur.
+
+8. LIVRAISONS
+shipments
+  id, order_id -> orders, mode, status, carrier_name, tracking_reference,
+  handed_to_carrier_at, received_by_customer_at, delivery_confirmed_by -> users facultatif,
+  assembly_required, assembly_completed_at.
+shipment_items
+  shipment_id -> shipments, order_item_id -> order_items, quantity ; paire UNIQUE.
+  Même commande obligatoire ; somme des quantités expédiées <= quantité commandée.
+  Permet une évolution vers plusieurs envois sans imposer cette fonctionnalité en V1.
+shipment_status_history
+  id, shipment_id -> shipments, previous_status, new_status,
+  actor_id -> users facultatif, occurred_at, note.
+  Distinguer le dépôt chez le transporteur de la réception par le client.
+  Si montage inclus localement, déclencher le solde après montage.
+  En région, déclencher le solde à réception par le client, non au dépôt à Antananarivo.
+  Une livraison peut être reçue alors que le paiement attend encore une vérification.
+
+9. CONTACT ET NOTIFICATIONS
+contact_requests
+  id, user_id facultatif -> users, name, phone, email facultatif, subject, message,
+  order_id facultatif -> orders, status, assigned_to facultatif -> users.
+  Vérifier la propriété d'une commande avant de la relier à une demande client.
+notification_outbox
+  id, order_id facultatif -> orders, user_id -> users, event_type, channel,
+  payload_minimal, deduplication_key UNIQUE, status, attempt_count, next_attempt_at, sent_at.
+  Enregistrer l'événement avec la transaction métier, envoyer après validation.
+  Un échec d'envoi ne supprime pas la commande ; reprises avec déduplication.
+  Choix du canal à confirmer : téléphone obligatoire, email pas encore déclaré obligatoire.
+
+10. INDEX ET CONTRÔLES À PRÉVOIR
+- Index sur clés étrangères utilisées pour les listes et les jointures.
+- Index commandes : (user_id, created_at), (status, created_at).
+- Index paiements : (status, created_at), order_id ; unicité transaction vérifiée.
+- Index réservations : (status, expires_at).
+- Index catalogue : category_id, publication_status, prix des variantes.
+- Pagination bornée ; recherche PostgreSQL à dimensionner selon le catalogue.
+- Contrôles serveur sur chaque lecture et mutation ; ne pas se fier à un identifiant reçu.
+- Verrouiller paiement et échéances lors d'une validation concurrente.
+- Sauvegardes, migrations versionnées et essai de restauration avant production.
+
+11. EXEMPLES DE RECETTE
+A. Fabrication, total validé 800 000 MGA :
+   400 000 déclarés -> fabrication bloquée ; paiement vérifié -> fabrication autorisée.
+   Livraison avec montage -> solde exigible après montage.
+   400 000 supplémentaires vérifiés -> entièrement payé.
+B. Région, total 800 000 MGA :
+   400 000 vérifiés avant fabrication ; dépôt transporteur gratuit.
+   Frais transporteur dus par le client séparément ; réception client -> solde 400 000
+   versé directement par Mobile Money, puis vérification.
+C. Deux commandes concurrentes, stock disponible = 1 :
+   une seule réservation réussit ; l'autre reçoit une indisponibilité.
+D. Même transaction Mobile Money soumise deux fois :
+   un seul encaissement vérifié ; historique conservé.
+E. Changement de prix ou d'adresse après commande :
+   les instantanés de commande restent inchangés.
+F. Deux gestionnaires valident le même paiement :
+   une seule allocation comptabilisée ; aucun dépassement du total.
+G. Client A demande le justificatif ou la commande de B :
+   accès refusé, même si l'identifiant est connu.
+
+12. DÉCISIONS OUVERTES AVANT MIGRATIONS
+- Limites de la livraison gratuite à Antananarivo ; autres destinations locales.
+- Retrait au magasin et lieux d'encaissement des espèces.
+- Règles des meubles en stock et des paniers mêlant stock et fabrication.
+- Base du 50 % : prix des meubles seuls ou total comprenant les prestations.
+- Arrondi de l'acompte ; précision monétaire.
+- Durée de réservation, délais de paiement et traitement des impayés après réception.
+- Conditions d'annulation, remboursement et fabrication interrompue.
+- Montage inclus, facturé ou indisponible selon la destination.
+- Choix de l'authentification, récupération et vérification du téléphone.
+- Opérateurs Mobile Money, comptes destinataires et contrôle des références.
+- Canal de notification sans email ; durée de conservation des justificatifs.
+- Confirmation des limites V1 : un stock et livraisons partielles non exposées.
