@@ -76,3 +76,32 @@ L'ancien `.env.local` est conservé et ignoré par Git ; ne pas l'écraser et v�
 `next-env.d.ts` est généré par Next.js : ne pas le modifier manuellement.
 
 La publication GitHub est en attente de l'URL du nouveau dépôt. Aucun envoi n'est effectué par cette restructuration.
+
+## Interface avec shadcn/ui
+
+shadcn/ui est initialise avec le preset base-nova, la palette neutral et les icones Lucide.
+Tailwind CSS 4 est configure via le loader Turbopack dans next.config.ts.
+
+- components.json : configuration et chemins des composants.
+- src/components/ui/button.tsx : premier composant installe.
+- src/lib/utils.ts : utilitaire cn pour combiner les classes.
+- src/app/globals.css : couleurs, theme et styles Tailwind.
+
+Ajouter un composant depuis la racine du projet :
+
+```bash
+npx shadcn@latest add card input label
+```
+
+Exemple dans un composant React :
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return <Button>Continuer</Button>;
+}
+```
+
+Les composants sont copies dans le projet et peuvent etre modifies. Le theme sombre utilise la classe dark ; aucun selecteur de theme n'est encore ajoute.
+Les styles de base sont places dans @layer base pour ne pas annuler les classes Tailwind.
