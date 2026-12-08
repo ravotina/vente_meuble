@@ -1,4 +1,4 @@
 export const siteConfig = {
-  name: "Vente de meubles",
-  description: "Projet de vente et de commande de meubles.",
+  name: "Maison — Meubles & intérieurs",
+  description: "Découvrez une boutique de meubles pour votre intérieur à Madagascar. Catalogue de démonstration, prix en ariary.",
 } as const;

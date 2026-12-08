@@ -1,69 +1,15 @@
 import Image from "next/image";
-import styles from "./page.module.css";
-
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Truck, Armchair, Wallet } from "lucide-react";
+import { products } from "@/features/catalog/data";
+import { ProductCard } from "@/features/catalog/product-card";
+import { Button } from "@/components/ui/button";
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <>
+    <section className="hero"><Image src="/images/hero.jpg" alt="Un salon lumineux aux matières naturelles et aux tons chaleureux" fill priority sizes="100vw" /><div className="hero-shade" /><div className="hero-content"><p className="eyebrow">L’art de se sentir chez soi</p><h1>Votre intérieur.<br /><em>Votre histoire.</em></h1><p>Des lignes simples, des matières chaleureuses.<br />Imaginez les meubles qui feront votre quotidien.</p><Button nativeButton={false} render={<Link href="/catalogue"/>} className="pill light">Découvrir les meubles <ArrowUpRight size={18} /></Button></div><div className="hero-bottom"><span>01 — L’essentiel, autrement</span><span>Une collection à explorer <ArrowRight size={17} /></span></div></section>
+    <div className="benefits"><div><Truck /><span>Livraison à Antananarivo<small>Gratuite dans la zone à confirmer</small></span></div><div><Armchair /><span>En stock ou sur commande<small>À chaque projet son rythme</small></span></div><div><Wallet /><span>Fabrication : paiement 50 / 50<small>Acompte puis solde à réception*</small></span></div></div>
+    <section className="section"><div className="section-heading"><div><p className="eyebrow">À chaque pièce, son caractère</p><h2>Faites place à vos envies.</h2></div><Link href="/catalogue" className="text-link">Explorer le catalogue <ArrowUpRight size={18} /></Link></div><div className="room-grid">{[{name:"Le salon",image:"/images/sofa.jpg",caption:"Se retrouver, tout simplement."},{name:"La salle à manger",image:"/images/dining.jpg",caption:"Le goût des moments partagés."},{name:"La chambre",image:"/images/bedroom.jpg",caption:"Ralentir. Respirer. Se ressourcer."}].map((room,i)=><Link href="/catalogue" key={room.name} className="room-card"><Image src={room.image} alt={room.name} fill sizes="(max-width: 650px) 100vw, 33vw" /><div><span className="eyebrow">0{i+1} / Inspiration</span><h3>{room.name}</h3><p>{room.caption}</p></div><ArrowUpRight className="room-arrow" /></Link>)}</div></section>
+    <section className="section featured"><div className="section-heading"><div><p className="eyebrow">Le sens du détail</p><h2>Nos pièces à découvrir.</h2></div><Link href="/selection" className="text-link">Voir la sélection <ArrowUpRight size={18}/></Link></div><div className="product-grid">{products.slice(0,3).map(product=><ProductCard key={product.slug} product={product}/>)}</div></section>
+    <section className="story"><div className="story-photo"><Image src="/images/chair.jpg" alt="Fauteuil aux formes enveloppantes" fill sizes="(max-width: 760px) 100vw, 50vw" /></div><div className="story-copy"><p className="eyebrow">Un projet, une envie</p><h2>Une maison qui<br />vous ressemble.</h2><p>Un coin lecture, une grande tablée ou un salon pour recevoir. Prenez le temps de choisir les meubles qui trouvent naturellement leur place chez vous.</p><Button nativeButton={false} render={<Link href="/contact"/>} className="pill dark">Parlons de votre intérieur <ArrowUpRight size={18}/></Button><p className="fineprint">* Fabrication : 50 % avant démarrage, puis solde à la livraison, après montage inclus ou à réception en région. <Link href="/livraison-commandes">Voir les modalités.</Link></p></div></section>
+  </>;
 }
