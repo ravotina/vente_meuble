@@ -111,3 +111,11 @@ a.whatsapp-floating:hover{background:#166534}
 @media(prefers-reduced-motion:reduce){.whatsapp-floating::after{animation:none;display:none}}
 @media(min-width:1201px) and (max-width:1550px){.retail-actions>.retail-search{display:none}.retail-mobile-search{display:grid}}
 @media(max-width:650px){.retail-main{position:relative;padding-bottom:38px}.retail-actions>.whatsapp-number{position:absolute;bottom:5px;right:16px;height:30px}.retail-mobile-panel{max-height:calc(100dvh - 102px)}}
+.language-switcher{flex-shrink:0;margin:0}
+.language-switcher>div{display:flex;gap:4px;padding:5px;border-radius:12px;background:var(--paper)}
+.language-switcher button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:8px 10px;border:0;border-radius:8px;color:var(--ink);background:transparent;font-size:1rem;font-weight:650;cursor:pointer}
+.language-switcher button[aria-pressed=true]{color:#fff;background:var(--ink)}
+.language-switcher button:disabled{cursor:wait;opacity:.65}
+.language-switcher button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(min-width:1201px) and (max-width:1550px){.retail-main{grid-template-columns:1fr auto;min-height:90px}.retail-nav{grid-column:1/-1;grid-row:2;flex-wrap:wrap;padding-bottom:8px}.retail-nav>a{padding:10px 0}.retail-nav>a:after{bottom:4px}.retail-actions{grid-column:2;grid-row:1}}
+@media(max-width:380px){.language-switcher>div{gap:0;padding:3px}.language-switcher button{min-width:38px;padding:8px 6px}.retail-main{gap:6px}}

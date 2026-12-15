@@ -1,3 +1,6 @@
+"use client";
+import { useTranslations } from "@/i18n/provider";
+
 import { socialConfig, whatsappUrl } from "@/config/social";
 import type { ReactNode } from "react";
 
@@ -11,12 +14,18 @@ function SocialIcon({ name }: { name: "facebook" | "linkedin" | "x" | "whatsapp"
   return <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d={paths[name]}/></svg>;
 }
 function SocialLink({ href, label, className, children }: { href: string; label: string; className: string; children: ReactNode }) {
-  return href ? <a href={href} className={className} aria-label={label} target="_blank" rel="noopener noreferrer">{children}</a>
-    : <button type="button" className={className} disabled title={label + " — bientôt disponible"} aria-label={label + " — bientôt disponible"}>{children}</button>;
+  const t = useTranslations();
+
+  return href ? <a href={href} className={className} aria-label={t(label)} target="_blank" rel="noopener noreferrer">{children}</a>
+    : <button type="button" className={className} disabled title={t(label) + t("social.comingSoon")} aria-label={t(label) + t("social.comingSoon")}>{children}</button>;
 }
 export function FooterSocialLinks() {
-  return <div className="footer-socials" aria-label="Nos réseaux sociaux">{(["facebook","linkedin","x"] as const).map(name=><SocialLink key={name} href={socialConfig[name]} label={name==="facebook"?"Facebook":name==="linkedin"?"LinkedIn":"X"} className="social-icon"><SocialIcon name={name}/></SocialLink>)}</div>;
+  const t = useTranslations();
+
+  return <div className="footer-socials" aria-label={t("social.label")}>{(["facebook","linkedin","x"] as const).map(name=><SocialLink key={name} href={socialConfig[name]} label={name==="facebook" ? t("social.facebook") : name==="linkedin" ? t("social.linkedin") : "X"} className="social-icon"><SocialIcon name={name}/></SocialLink>)}</div>;
 }
 export function WhatsAppContact({ floating = false, showNumber = false }: { floating?: boolean; showNumber?: boolean }) {
-  return <SocialLink href={whatsappUrl()} label={showNumber && socialConfig.whatsappNumber ? "WhatsApp : " + socialConfig.whatsappNumber : "Nous contacter sur WhatsApp"} className={floating ? "whatsapp-floating" : showNumber ? "whatsapp-contact whatsapp-number" : "whatsapp-contact"}><SocialIcon name="whatsapp"/>{!floating && <span>{showNumber ? socialConfig.whatsappNumber || "+261 34 00 000 00" : "WhatsApp"}</span>}</SocialLink>;
+  const t = useTranslations();
+
+  return <SocialLink href={whatsappUrl()} label={showNumber && socialConfig.whatsappNumber ? t("social.whatsappPrefix") + socialConfig.whatsappNumber : t("social.whatsappContact")} className={floating ? "whatsapp-floating" : showNumber ? "whatsapp-contact whatsapp-number" : "whatsapp-contact"}><SocialIcon name="whatsapp"/>{!floating && <span>{showNumber ? socialConfig.whatsappNumber || "+261 34 00 000 00" : t("social.whatsapp")}</span>}</SocialLink>;
 }

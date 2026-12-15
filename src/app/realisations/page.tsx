@@ -1,3 +1,4 @@
+import { getTranslations } from "@/i18n/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { RealisationsCarousel } from "@/features/references/realisations-carousel";
@@ -5,20 +6,22 @@ import Link from "next/link";
 import { ArrowUpRight, Building2 } from "lucide-react";
 import { realisations, clientReferences } from "@/features/references/data";
 
-export const metadata: Metadata = { title: "Nos réalisations" };
+export async function generateMetadata(): Promise<Metadata> { const t = await getTranslations(); return { title: t("navigation.projects") }; }
 const previews = [
-  { title: "Un salon pour se retrouver", category: "Mobilier de salon", description: "Présentation du projet et des meubles réalisés à renseigner.", image: "/images/sofa.jpg", imageAlt: "Canapé vert dans un salon" },
-  { title: "Une salle à manger conviviale", category: "Salle à manger", description: "Matériaux, finitions et détails de la réalisation à renseigner.", image: "/images/dining.jpg", imageAlt: "Table et chaises dans une salle à manger" },
-  { title: "Une chambre tout en douceur", category: "Mobilier de chambre", description: "Besoins du client et aménagement réalisé à renseigner.", image: "/images/bedroom.jpg", imageAlt: "Chambre dans des tons naturels" },
-  { title: "Un coin lecture accueillant", category: "Fauteuils et détente", description: "Exemple de présentation pour un espace lecture et son mobilier.", image: "/images/chair.jpg", imageAlt: "Fauteuil rembourré aux lignes douces" },
-  { title: "Un intérieur lumineux", category: "Aménagement intérieur", description: "Exemple de présentation pour un ensemble de meubles dans un espace de vie.", image: "/images/hero.jpg", imageAlt: "Salon lumineux aux matières naturelles" },
+  { title: "projectsPage.examples.livingRoom.title", category: "projectsPage.examples.livingRoom.category", description: "projectsPage.examples.livingRoom.description", image: "/images/sofa.jpg", imageAlt: "common.images.greenSofa" },
+  { title: "projectsPage.examples.diningRoom.title", category: "furniture.categories.diningRoom", description: "projectsPage.examples.diningRoom.description", image: "/images/dining.jpg", imageAlt: "common.images.diningRoom" },
+  { title: "projectsPage.examples.bedroom.title", category: "projectsPage.examples.bedroom.category", description: "projectsPage.examples.bedroom.description", image: "/images/bedroom.jpg", imageAlt: "common.images.naturalBedroom" },
+  { title: "projectsPage.examples.readingCorner.title", category: "projectsPage.examples.readingCorner.category", description: "projectsPage.examples.readingCorner.description", image: "/images/chair.jpg", imageAlt: "common.images.softArmchair" },
+  { title: "projectsPage.examples.interior.title", category: "projectsPage.examples.interior.category", description: "projectsPage.examples.interior.description", image: "/images/hero.jpg", imageAlt: "common.images.livingRoom" },
 ];
-export default function Realisations() {
+export default async function Realisations() {
+  const t = await getTranslations();
+
   const preview = realisations.length === 0;
   return <div className="section page-section company-page references-page">
-    <div className="page-heading"><p className="eyebrow">Nos références</p><h1>Des projets.<br/><em>Des espaces à vivre.</em></h1><p>Mobilier, fabrication sur commande et aménagement : un espace dédié aux projets réalisés pour nos clients.</p><div className="references-jump"><a href="#projets">Nos réalisations ↓</a><a href="#clients">Ils nous ont fait confiance ↓</a></div></div>
-    <section id="projets" aria-labelledby="projects-title"><div className="company-heading"><h2 id="projects-title">Nos réalisations</h2>{preview && <p className="reference-preview-note">Aperçu de la galerie : les photos ci-dessous sont des illustrations, à remplacer par celles de nos réalisations.</p>}</div><RealisationsCarousel projects={preview ? previews : realisations} preview={preview}/></section>
-    <section className="trusted-clients" id="clients" aria-labelledby="clients-title"><div className="company-heading"><h2 id="clients-title">Ils nous ont fait confiance</h2>{clientReferences.length > 0 && <p>Les entreprises qui nous ont confié leurs projets de mobilier et d’aménagement.</p>}</div><ul className="client-logo-grid">{clientReferences.length ? clientReferences.map(client=><li key={client.name}>{client.logo && <div className="client-logo"><Image src={client.logo} alt="" fill sizes="160px"/></div>}<span>{client.name}</span></li>) : [1,2,3,4].map(index=><li key={index} className="client-placeholder"><Building2 size={30} aria-hidden="true"/><span>Votre référence client</span><small>Nom et logo à ajouter</small></li>)}</ul></section>
-    <aside className="company-callout references-contact"><div><p className="eyebrow">Et votre projet ?</p><h2>Donnons forme à vos idées.</h2><p>Un meuble ou un espace à aménager ? Partagez vos besoins avec nous.</p></div><Link className="pill dark" href="/contact">Parlons de votre projet <ArrowUpRight size={18}/></Link></aside>
+    <div className="page-heading"><p className="eyebrow">{t("projectsPage.eyebrow")}</p><h1>{t("projectsPage.title")}<br/><em>{t("footer.tagline")}</em></h1><p>{t("projectsPage.description")}</p><div className="references-jump"><a href="#projets">{t("projectsPage.projectsLink")}</a><a href="#clients">{t("projectsPage.clientsLink")}</a></div></div>
+    <section id="projets" aria-labelledby="projects-title"><div className="company-heading"><h2 id="projects-title">{t("navigation.projects")}</h2>{preview && <p className="reference-preview-note">{t("projectsPage.previewNotice")}</p>}</div><RealisationsCarousel projects={preview ? previews : realisations} preview={preview}/></section>
+    <section className="trusted-clients" id="clients" aria-labelledby="clients-title"><div className="company-heading"><h2 id="clients-title">{t("projectsPage.clients.title")}</h2>{clientReferences.length > 0 && <p>{t("projectsPage.clients.description")}</p>}</div><ul className="client-logo-grid">{clientReferences.length ? clientReferences.map(client=><li key={client.name}>{client.logo && <div className="client-logo"><Image src={client.logo} alt="" fill sizes="160px"/></div>}<span>{t(client.name)}</span></li>) : [1,2,3,4].map(index=><li key={index} className="client-placeholder"><Building2 size={30} aria-hidden="true"/><span>{t("projectsPage.clients.placeholder")}</span><small>{t("projectsPage.clients.placeholderDescription")}</small></li>)}</ul></section>
+    <aside className="company-callout references-contact"><div><p className="eyebrow">{t("projectsPage.contact.eyebrow")}</p><h2>{t("projectsPage.contact.title")}</h2><p>{t("projectsPage.contact.description")}</p></div><Link className="pill dark" href="/contact">{t("common.actions.discussProject")} <ArrowUpRight size={18}/></Link></aside>
   </div>;
 }

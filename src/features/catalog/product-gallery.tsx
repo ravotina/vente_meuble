@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "@/i18n/provider";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -9,13 +11,17 @@ import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext
 import type { Product } from "./data";
 
 export function ProductGallery({ product }: { product: Product }) {
-  const photos = Array.from(new Map([{ src: product.image, alt: "Illustration du modèle " + product.name }, ...(product.images ?? [])].map(photo => [photo.src, photo])).values());
+  const t = useTranslations();
+  const photos = Array.from(new Map([{ src: product.image, alt: t("carousel.modelAlt", { name: t(product.name) }) }, ...(product.images ?? [])].map(photo => [photo.src, photo])).values());
   return photos.length > 1 ? <MultiplePhotos product={product} photos={photos}/> : <ProductPhoto product={product} photo={photos[0]}/>;
 }
 function ProductPhoto({ product, photo }: { product: Product; photo: { src: string; alt: string } }) {
-  return <Link href={"/produits/" + product.slug} className="product-photo"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 1000px) 50vw, 33vw" draggable={false}/><span className="product-tag">{product.madeToOrder ? "Sur commande" : "Exemple en stock"}</span><span className="product-arrow"><ArrowUpRight size={20}/></span></Link>;
+  const t = useTranslations();
+
+  return <Link href={"/produits/" + product.slug} className="product-photo"><Image src={photo.src} alt={t(photo.alt)} fill sizes="(max-width: 1000px) 50vw, 33vw" draggable={false}/><span className="product-tag">{product.madeToOrder ? t("navigation.customOrder") : t("common.availability.demoStock")}</span><span className="product-arrow"><ArrowUpRight size={20}/></span></Link>;
 }
 function MultiplePhotos({ product, photos }: { product: Product; photos: { src: string; alt: string }[] }) {
+  const t = useTranslations();
   const [api,setApi] = useState<CarouselApi>();
   const root = useRef<HTMLDivElement>(null);
   const autoplay = useMemo(() => Autoplay({delay:6000,stopOnInteraction:true,playOnInit:false,stopOnFocusIn:false}),[]);
@@ -42,8 +48,8 @@ function MultiplePhotos({ product, photos }: { product: Product; photos: { src: 
       motion.removeEventListener("change",update); document.removeEventListener("visibilitychange",update);
     };
   },[api,autoplay]);
-  return <Carousel ref={root} setApi={setApi} plugins={[autoplay,fade]} opts={{loop:true,duration:35}} className="product-gallery" aria-label={"Photos de " + product.name}>
-    <CarouselContent className="product-gallery-track">{photos.map((photo,index)=><CarouselItem key={photo.src} className="product-gallery-slide" aria-label={"Photo "+(index+1)+" sur "+photos.length}><ProductPhoto product={product} photo={photo}/></CarouselItem>)}</CarouselContent>
-    <div className="product-gallery-controls"><CarouselPrevious aria-label={"Photo précédente de " + product.name}/><CarouselNext aria-label={"Photo suivante de " + product.name}/></div>
+  return <Carousel ref={root} setApi={setApi} plugins={[autoplay,fade]} opts={{loop:true,duration:35}} className="product-gallery" aria-label={t("carousel.photosLabel", { name: t(product.name) })}>
+    <CarouselContent className="product-gallery-track">{photos.map((photo,index)=><CarouselItem key={photo.src} className="product-gallery-slide" aria-label={t("carousel.photoPosition", { index: index + 1, count: photos.length })}><ProductPhoto product={product} photo={photo}/></CarouselItem>)}</CarouselContent>
+    <div className="product-gallery-controls"><CarouselPrevious aria-label={t("carousel.previousPhotoLabel", { name: t(product.name) })}/><CarouselNext aria-label={t("carousel.nextPhotoLabel", { name: t(product.name) })}/></div>
   </Carousel>;
 }

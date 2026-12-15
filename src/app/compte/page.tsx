@@ -1,5 +1,8 @@
+import { getTranslations } from "@/i18n/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-export const metadata: Metadata = { title: "Mon compte" };
-export default function AccountPage() { return <section className="section page-section"><div className="page-heading"><p className="eyebrow">Bienvenue chez Maison</p><h1>Votre espace,<br/><em>bientôt ici.</em></h1><p>La création de compte et la connexion ne sont pas encore disponibles dans cette démonstration.</p></div><div className="form-notice">Pour les futures commandes, un compte avec numéro de téléphone sera obligatoire. Aucun identifiant ni mot de passe n’est demandé pour le moment.</div><p style={{marginTop:32}}><Button nativeButton={false} render={<Link href="/catalogue"/>} className="pill dark">Découvrir notre catalogue</Button></p></section>; }
+export async function generateMetadata(): Promise<Metadata> { const t = await getTranslations(); return { title: t("navigation.account") }; }
+export default async function AccountPage() {
+  const t = await getTranslations();
+ return <section className="section page-section"><div className="page-heading"><p className="eyebrow">{t("accountPage.eyebrow")}</p><h1>{t("accountPage.title")}<br/><em>{t("accountPage.highlight")}</em></h1><p>{t("accountPage.description")}</p></div><div className="form-notice">{t("accountPage.notice")}</div><p style={{marginTop:32}}><Button nativeButton={false} render={<Link href="/catalogue"/>} className="pill dark">{t("common.actions.discoverCatalog")}</Button></p></section>; }

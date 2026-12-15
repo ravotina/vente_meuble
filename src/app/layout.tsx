@@ -9,6 +9,8 @@ import "./company.css";
 import { CartProvider } from "@/features/cart/cart-provider";
 import { StoreHeader } from "@/components/store-header";
 import { StoreFooter } from "@/components/store-footer";
+import { getLocale, getMessages, getTranslations } from "@/i18n/server";
+import { LocaleProvider } from "@/i18n/provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,15 +22,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: { default: siteConfig.name, template: "%s | Maison" },
-  description: siteConfig.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+  return {
+    title: { default: t(siteConfig.name), template: "%s | Maison" },
+    description: t(siteConfig.description),
+  };
+}
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const locale = await getLocale();
+  const messages = getMessages(locale);
+  const t = await getTranslations();
   return (
-    <html lang="fr" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body><CartProvider><a className="skip-link" href="#main-content">Aller au contenu</a><StoreHeader /><main id="main-content">{children}</main><StoreFooter /></CartProvider></body>
+    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body><LocaleProvider locale={locale} messages={messages}><CartProvider><a className="skip-link" href="#main-content">{t("navigation.skip")}</a><StoreHeader /><main id="main-content">{children}</main><StoreFooter /></CartProvider></LocaleProvider></body>
     </html>
   );
 }

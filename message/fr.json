@@ -1,0 +1,725 @@
+{
+  "navigation": {
+    "skip": "Aller au contenu",
+    "selection": "Notre sélection",
+    "projects": "Nos réalisations",
+    "about": "À propos",
+    "cart": "Mon panier",
+    "customOrder": "Sur commande",
+    "home": "Accueil",
+    "catalog": "Catalogue",
+    "contact": "Contact",
+    "homeLabel": "Maison, accueil",
+    "label": "Navigation principale",
+    "account": "Mon compte",
+    "closeMenu": "Fermer le menu",
+    "openMenu": "Ouvrir le menu",
+    "allCatalog": "Tout le catalogue",
+    "closeCategories": "Fermer les catégories",
+    "mobileMenu": "Menu mobile",
+    "findStore": "Trouver un magasin",
+    "help": "Aide",
+    "join": "Rejoins-nous",
+    "checkout": "Préparer ma commande",
+    "favorites": "Mes favoris",
+    "language": "Langue du site"
+  },
+  "notFound": {
+    "title": "Cette pièce reste à imaginer.",
+    "description": "La page ou le meuble recherché n’existe pas.",
+    "backToCatalog": "Retour au catalogue"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "L’art de se sentir chez soi",
+      "title": "Votre intérieur.",
+      "highlight": "Votre histoire.",
+      "description": "Des lignes simples, des matières chaleureuses.",
+      "invitation": "Imaginez les meubles qui feront votre quotidien.",
+      "signature": "01 — L’essentiel, autrement",
+      "carouselLabel": "Inspirations pour votre intérieur"
+    },
+    "benefits": {
+      "delivery": {
+        "title": "Livraison à Antananarivo",
+        "description": "Gratuite dans la zone à confirmer"
+      },
+      "availability": {
+        "title": "En stock ou sur commande",
+        "description": "À chaque projet son rythme"
+      },
+      "payment": {
+        "title": "Fabrication : paiement 50 / 50",
+        "description": "Acompte puis solde à réception*"
+      }
+    },
+    "rooms": {
+      "eyebrow": "À chaque pièce, son caractère",
+      "title": "Faites place à vos envies.",
+      "livingRoom": {
+        "title": "Le salon",
+        "description": "Se retrouver, tout simplement."
+      },
+      "diningRoom": {
+        "title": "La salle à manger",
+        "description": "Le goût des moments partagés."
+      },
+      "bedroom": {
+        "title": "La chambre",
+        "description": "Ralentir. Respirer. Se ressourcer."
+      },
+      "label": "/ Inspiration"
+    },
+    "featured": {
+      "eyebrow": "Le sens du détail",
+      "title": "Nos pièces à découvrir."
+    },
+    "story": {
+      "eyebrow": "Un projet, une envie",
+      "title": "Une maison qui",
+      "highlight": "vous ressemble.",
+      "description": "Un coin lecture, une grande tablée ou un salon pour recevoir. Prenez le temps de choisir les meubles qui trouvent naturellement leur place chez vous.",
+      "paymentNote": "* Fabrication : 50 % avant démarrage, puis solde à la livraison, après montage inclus ou à réception en région.",
+      "terms": "Voir les modalités."
+    }
+  },
+  "common": {
+    "actions": {
+      "discoverCatalog": "Découvrir notre catalogue",
+      "exploreCatalog": "Explorer le catalogue",
+      "viewSelection": "Voir la sélection",
+      "discussInterior": "Parlons de votre intérieur",
+      "contact": "Nous contacter",
+      "prepareOrder": "Préparer une commande",
+      "discussProject": "Parlons de votre projet",
+      "remove": "Retirer",
+      "add": "Ajouter",
+      "requestQuote": "Demander un devis",
+      "order": "Commander",
+      "viewCatalog": "Voir le catalogue"
+    },
+    "images": {
+      "armchair": "Fauteuil aux formes enveloppantes",
+      "livingRoom": "Salon lumineux aux matières naturelles",
+      "bedroom": "Chambre aux tons doux et chaleureux",
+      "greenSofaNatural": "Canapé vert dans un salon aux tons naturels",
+      "upholsteredArmchair": "Fauteuil rembourré aux formes enveloppantes",
+      "brightDiningRoom": "Une table et ses chaises dans une salle à manger lumineuse",
+      "brightInterior": "Un intérieur lumineux aménagé avec des meubles et des matières naturelles",
+      "softBedroom": "Une chambre aménagée dans des tons doux et chaleureux",
+      "greenSofa": "Canapé vert dans un salon",
+      "naturalBedroom": "Chambre dans des tons naturels",
+      "softArmchair": "Fauteuil rembourré aux lignes douces",
+      "diningRoom": "Table et chaises dans une salle à manger"
+    },
+    "brand": "maison",
+    "availability": {
+      "madeToOrder": "Fabrication sur commande",
+      "inStock": "En stock",
+      "demoAvailable": "Disponible — démonstration",
+      "demoStock": "Exemple en stock"
+    },
+    "all": "Tous",
+    "location": {
+      "madagascar": "Madagascar",
+      "antananarivo": "Antananarivo"
+    },
+    "demoSuffix": "· Démonstration",
+    "quantity": "Quantité",
+    "allOptions": "Toutes",
+    "demo": "Démonstration",
+    "breadcrumb": "Fil d’Ariane"
+  },
+  "social": {
+    "label": "Nos réseaux sociaux",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "whatsappPrefix": "WhatsApp : ",
+    "whatsappContact": "Nous contacter sur WhatsApp",
+    "whatsapp": "WhatsApp",
+    "comingSoon": " — bientôt disponible"
+  },
+  "footer": {
+    "tagline": "Des espaces à vivre.",
+    "taglineHighlight": "Des histoires à partager.",
+    "location": "Madagascar · Prix en ariary",
+    "explore": "Explorer",
+    "support": "Vous accompagner",
+    "delivery": "Livraison & commandes",
+    "ctaTitle": "Un intérieur qui vous ressemble.",
+    "cta": "Trouver votre inspiration",
+    "copyright": "Maison · Maquette de boutique",
+    "demoNote": "Paiement réel et comptes clients bientôt disponibles."
+  },
+  "catalog": {
+    "allFurniture": "Tous les meubles",
+    "price": {
+      "all": "Tous les prix",
+      "underMillion": "Moins de 1 000 000 Ar",
+      "overTwoMillion": "Plus de 2 000 000 Ar",
+      "label": "Fourchette de prix",
+      "oneToTwoMillion": "1 000 000 à 2 000 000 Ar"
+    },
+    "headings": {
+      "livingRoom": "Meubles de salon",
+      "bedroom": "Meubles de chambre",
+      "diningRoom": "Tables et salle à manger"
+    },
+    "promo": {
+      "description": "Du mobilier en stock ou fabriqué sur commande.",
+      "cta": "Découvrir les modalités"
+    },
+    "label": "Catalogue de meubles",
+    "filters": {
+      "hide": "Masquer les filtres",
+      "show": "Afficher les filtres",
+      "availability": "Disponibilité",
+      "price": "Prix",
+      "all": "Tous les filtres",
+      "criterionLabel": "critère",
+      "activeLabel": "actif",
+      "clear": "Tout effacer",
+      "label": "Filtres du catalogue",
+      "materials": "Matières",
+      "reset": "Réinitialiser les filtres",
+      "activePlural": "{count} critères actifs",
+      "activeSingular": "{count} critère actif"
+    },
+    "sort": {
+      "label": "Trier les meubles",
+      "selection": "Trier par : sélection",
+      "ascending": "Prix croissant",
+      "descending": "Prix décroissant",
+      "placeholder": "Trier par"
+    },
+    "mobile": {
+      "categories": "Catégories mobiles",
+      "filters": "Tri et filtres mobiles",
+      "sort": "Trier sur mobile",
+      "availability": "Disponibilité sur mobile",
+      "budget": "Budget sur mobile"
+    },
+    "search": {
+      "resultPrefix": "Recherche : «",
+      "label": "Rechercher dans le catalogue",
+      "placeholder": "Rechercher un meuble"
+    },
+    "categoriesLabel": "Catégories de meubles",
+    "materials": {
+      "wood": "Bois",
+      "textile": "Tissu et textile"
+    },
+    "demoTitle": "Catalogue de démonstration.",
+    "demoDescription": "Photos, prix et disponibilités illustratifs.",
+    "resultsLabel": "Résultats du catalogue",
+    "empty": {
+      "title": "Aucun meuble ne correspond.",
+      "description": "Modifiez vos critères pour explorer la collection."
+    },
+    "subcategoriesLabel": "Sous-catégories {name}"
+  },
+  "seo": {
+    "home": {
+      "title": "Maison — Meubles & intérieurs",
+      "description": "Découvrez une boutique de meubles pour votre intérieur à Madagascar. Catalogue de démonstration, prix en ariary."
+    },
+    "about": {
+      "description": "Découvrez Maison : mobilier pour la maison et les espaces de travail à Madagascar, vente de meubles et fabrication sur commande."
+    },
+    "delivery": {
+      "title": "Livraison et commandes"
+    }
+  },
+  "aboutPage": {
+    "services": {
+      "sales": {
+        "title": "Vente de meubles",
+        "description": "Du salon à la chambre, découvrez des meubles pour vous retrouver, recevoir et vous reposer. Comparez les dimensions, les matières et les disponibilités pour faire votre choix."
+      },
+      "custom": {
+        "description": "Une dimension particulière, une finition ou une envie précise ? Définissons les caractéristiques de votre meuble, selon les possibilités techniques et le devis validé ensemble.",
+        "cta": "Découvrir notre méthodologie"
+      },
+      "spaces": {
+        "title": "Mobilier pour vos espaces",
+        "description": "Un logement à meubler ou un espace de travail à équiper : partons de vos usages et de vos contraintes pour étudier les meubles qui trouveront leur place.",
+        "cta": "Présenter un projet"
+      },
+      "eyebrow": "Nos services",
+      "title": "Nos domaines d’activités",
+      "description": "Un meuble à choisir, une pièce à personnaliser ou un espace à équiper : découvrez comment préparer votre projet avec Maison.",
+      "label": "/ Notre offre"
+    },
+    "hero": {
+      "eyebrow": "À propos de Maison · Madagascar",
+      "title": "Des meubles.",
+      "highlight": "Des lieux de vie.",
+      "description": "Un intérieur se construit autour de ce que vous y vivez. Maison vous accompagne dans le choix de meubles qui correspondent à votre espace, à vos envies et à votre quotidien.",
+      "signature": "Imaginer. Choisir. Habiter."
+    },
+    "intro": {
+      "eyebrow": "Notre démarche",
+      "title": "Des envies aux meubles",
+      "highlight": "qui vous ressemblent.",
+      "label": "Qui sommes-nous ?",
+      "description": "Maison est une boutique de mobilier destinée aux logements et aux espaces de travail à Madagascar. Nous réunissons la vente de meubles disponibles et la fabrication sur commande pour répondre à différents besoins et rythmes de projet.",
+      "approach": "Notre point de départ, c’est votre façon de vivre l’espace. Dimensions, circulation, matières et finitions : chaque choix compte pour trouver un meuble aussi agréable à regarder qu’à utiliser.",
+      "support": "Nous vous aidons à préciser votre demande et à définir les caractéristiques du meuble, le budget ainsi que les modalités de livraison avant de vous engager."
+    },
+    "contact": {
+      "title": "Votre projet commence",
+      "highlight": "par une conversation.",
+      "description": "Partagez vos idées, les dimensions de votre espace et votre budget. Préparons ensemble les prochaines étapes."
+    }
+  },
+  "contactPage": {
+    "eyebrow": "Faisons connaissance",
+    "title": "Parlons de",
+    "highlight": "votre intérieur.",
+    "intro": {
+      "title": "Une question, une envie ?",
+      "description": "Un meuble qui vous plaît, une dimension à préciser ou un projet à imaginer : préparez votre demande ici."
+    },
+    "location": {
+      "title": "Nous trouver",
+      "description": "Adresse du showroom, horaires et coordonnées à venir."
+    },
+    "deliveryLink": "Consulter les modalités de livraison →"
+  },
+  "checkoutPage": {
+    "eyebrow": "La prochaine étape",
+    "title": "Bientôt chez vous.",
+    "description": "Découvrez le parcours de commande en mode démonstration."
+  },
+  "accountPage": {
+    "eyebrow": "Bienvenue chez Maison",
+    "title": "Votre espace,",
+    "highlight": "bientôt ici.",
+    "description": "La création de compte et la connexion ne sont pas encore disponibles dans cette démonstration.",
+    "notice": "Pour les futures commandes, un compte avec numéro de téléphone sera obligatoire. Aucun identifiant ni mot de passe n’est demandé pour le moment."
+  },
+  "favoritesPage": {
+    "eyebrow": "Vos coups de cœur",
+    "title": "Mes favoris.",
+    "description": "Votre sélection est conservée dans ce navigateur, sans compte client."
+  },
+  "deliveryPage": {
+    "eyebrow": "À vos côtés, jusqu’à chez vous",
+    "highlight": "Le bon chemin.",
+    "description": "Des modalités claires pour préparer votre achat à Madagascar.",
+    "local": {
+      "eyebrow": "01 / Antananarivo",
+      "title": "À votre porte.",
+      "description": "La livraison est gratuite dans une zone qui reste à délimiter. Votre adresse et les conditions d’accès permettront de confirmer la prise en charge."
+    },
+    "regional": {
+      "eyebrow": "02 / Faritra",
+      "title": "Vers votre région.",
+      "description": "Le dépôt chez le transporteur à Antananarivo est gratuit. Le trajet jusqu’à destination est payé par le client au transporteur : ces frais ne sont pas inclus dans le prix du meuble."
+    },
+    "payment": {
+      "eyebrow": "03 / Fabrication",
+      "title": "50 % puis 50 %.",
+      "description": "L’acompte est vérifié avant fabrication. Le solde est réglé à la livraison, après montage s’il est inclus, ou à réception auprès du transporteur en région."
+    },
+    "faq": {
+      "title": "Les réponses à vos questions.",
+      "regionalPayment": {
+        "question": "Comment régler le solde en région ?",
+        "answer": "Directement à l’entreprise par Mobile Money au moment de recevoir le meuble. Le transporteur n’encaisse pas ce solde pour l’entreprise."
+      },
+      "paymentProof": {
+        "question": "Une capture confirme-t-elle mon paiement ?",
+        "answer": "Non. Une référence ou une capture est une déclaration : le paiement est confirmé après vérification effective de l’encaissement par l’entreprise."
+      },
+      "assembly": {
+        "question": "Le montage est-il toujours inclus ?",
+        "answer": "Les prestations et leurs conditions seront indiquées pour chaque commande. Lorsqu’un montage est inclus, le solde est réglé après ce montage."
+      },
+      "ordering": {
+        "question": "Puis-je déjà passer une vraie commande ?",
+        "answer": "Cette version est une démonstration. Aucun paiement, compte client ou envoi de commande réel n’est encore disponible."
+      }
+    },
+    "cta": "Une autre question ? Contactez-nous"
+  },
+  "customOrderPage": {
+    "hero": {
+      "highlight": "Votre meuble.",
+      "eyebrow": "Un projet à votre mesure",
+      "description": "Des besoins aux finitions, préparons un projet adapté à votre espace et à votre quotidien."
+    },
+    "steps": {
+      "contact": {
+        "title": "Prise de contact avec le client",
+        "description": "Présentez vos besoins, vos dimensions, votre budget et le lieu de livraison. Notre page Contact vous aide à préparer cette première rencontre."
+      },
+      "validation": {
+        "title": "Validation des détails du projet",
+        "description": "Les dimensions, matériaux, finitions, prestations et délais sont précisés dans le devis avant votre validation."
+      },
+      "design": {
+        "title": "Conception des plans et visuels 3D",
+        "description": "Les plans et, lorsque cette prestation est prévue au devis, les visuels 3D permettent de valider ensemble le résultat attendu avant fabrication."
+      },
+      "production": {
+        "title": "Production des meubles",
+        "description": "La fabrication démarre après validation du projet et vérification de l’encaissement de l’acompte de 50 %. Les délais sont ceux convenus pour votre commande."
+      },
+      "delivery": {
+        "title": "Livraison, installation et SAV",
+        "description": "La livraison et le montage sont organisés selon les prestations convenues. Le solde de 50 % est réglé à la livraison, après montage s’il est inclus, ou à réception auprès du transporteur en région. Le service après-vente suit les conditions de votre commande."
+      }
+    },
+    "method": {
+      "eyebrow": "Un parcours clair",
+      "title": "Notre méthodologie",
+      "description": "Chaque étape précise les choix à valider, les prestations et les conditions de commande pour vous permettre d’avancer sereinement.",
+      "stepLabel": "Étape"
+    },
+    "payment": {
+      "title": "Paiement et livraison",
+      "description": "Pour une réception en région, le solde est versé directement à l’entreprise par Mobile Money. Le transporteur ne l’encaisse pas pour notre compte.",
+      "terms": "Consulter toutes les modalités →",
+      "cta": "Préparer une commande →"
+    }
+  },
+  "cartPage": {
+    "eyebrow": "Vos envies prennent forme",
+    "title": "Mon panier."
+  },
+  "projectsPage": {
+    "examples": {
+      "livingRoom": {
+        "title": "Un salon pour se retrouver",
+        "category": "Mobilier de salon",
+        "description": "Présentation du projet et des meubles réalisés à renseigner."
+      },
+      "diningRoom": {
+        "title": "Une salle à manger conviviale",
+        "description": "Matériaux, finitions et détails de la réalisation à renseigner."
+      },
+      "bedroom": {
+        "title": "Une chambre tout en douceur",
+        "category": "Mobilier de chambre",
+        "description": "Besoins du client et aménagement réalisé à renseigner."
+      },
+      "readingCorner": {
+        "title": "Un coin lecture accueillant",
+        "category": "Fauteuils et détente",
+        "description": "Exemple de présentation pour un espace lecture et son mobilier."
+      },
+      "interior": {
+        "title": "Un intérieur lumineux",
+        "category": "Aménagement intérieur",
+        "description": "Exemple de présentation pour un ensemble de meubles dans un espace de vie."
+      }
+    },
+    "eyebrow": "Nos références",
+    "title": "Des projets.",
+    "description": "Mobilier, fabrication sur commande et aménagement : un espace dédié aux projets réalisés pour nos clients.",
+    "projectsLink": "Nos réalisations ↓",
+    "clientsLink": "Ils nous ont fait confiance ↓",
+    "previewNotice": "Aperçu de la galerie : les photos ci-dessous sont des illustrations, à remplacer par celles de nos réalisations.",
+    "clients": {
+      "title": "Ils nous ont fait confiance",
+      "description": "Les entreprises qui nous ont confié leurs projets de mobilier et d’aménagement.",
+      "placeholder": "Votre référence client",
+      "placeholderDescription": "Nom et logo à ajouter"
+    },
+    "contact": {
+      "eyebrow": "Et votre projet ?",
+      "title": "Donnons forme à vos idées.",
+      "description": "Un meuble ou un espace à aménager ? Partagez vos besoins avec nous."
+    }
+  },
+  "furniture": {
+    "categories": {
+      "diningRoom": "Salle à manger",
+      "armchairs": "Fauteuils",
+      "livingRoom": "Salons",
+      "bedrooms": "Chambres",
+      "chairs": "Chaises",
+      "beds": "Lits et chambres",
+      "storage": "Rangement",
+      "office": "Meubles de bureau",
+      "media": "Meubles TV et multimédia",
+      "kitchen": "Meubles de cuisine",
+      "bathroom": "Meubles de salle de bain",
+      "outdoor": "Mobilier extérieur",
+      "children": "Meubles pour enfants",
+      "decoration": "Accessoires et décoration",
+      "tables": "Tables"
+    },
+    "items": {
+      "livingRoomSets": "Salons complets",
+      "twoSeatSofas": "Canapés 2 places",
+      "threeSeatSofas": "Canapés 3 places",
+      "cornerSofas": "Canapés d’angle",
+      "sofaBeds": "Canapés convertibles",
+      "modularSofas": "Canapés modulables",
+      "lShapedSets": "Salons en L",
+      "uShapedSets": "Salons en U",
+      "classicArmchairs": "Fauteuils classiques",
+      "relaxArmchairs": "Fauteuils relax",
+      "recliningArmchairs": "Fauteuils inclinables",
+      "swivelArmchairs": "Fauteuils pivotants",
+      "wingbackArmchairs": "Fauteuils bergères",
+      "poufs": "Poufs",
+      "footrests": "Repose-pieds",
+      "diningChairs": "Chaises de salle à manger",
+      "diningSets": "Ensembles table et chaises",
+      "sideboards": "Buffets",
+      "cupboards": "Vaisseliers",
+      "displayCabinets": "Vitrines",
+      "servingCarts": "Dessertes",
+      "woodenChairs": "Chaises en bois",
+      "plasticChairs": "Chaises en plastique",
+      "upholsteredChairs": "Chaises rembourrées",
+      "scandinavianChairs": "Chaises scandinaves",
+      "foldingChairs": "Chaises pliantes",
+      "barChairs": "Chaises de bar",
+      "singleBeds": "Lits simples",
+      "doubleBeds": "Lits doubles",
+      "twoPersonBeds": "Lits 2 places",
+      "kingSizeBeds": "Lits king size",
+      "bunkBeds": "Lits superposés",
+      "storageBeds": "Lits avec rangement",
+      "headboards": "Têtes de lit",
+      "dressers": "Commodes",
+      "wardrobes": "Armoires",
+      "dressingRooms": "Dressings",
+      "closets": "Placards",
+      "bookcases": "Bibliothèques",
+      "shoeCabinets": "Meubles à chaussures",
+      "storageFurniture": "Meubles de rangement",
+      "storageChests": "Coffres de rangement",
+      "desks": "Bureaux",
+      "officeArmchairs": "Fauteuils de bureau",
+      "officeChairs": "Chaises de bureau",
+      "drawerUnits": "Caissons de rangement",
+      "tvCabinets": "Meubles TV",
+      "floatingTvCabinets": "Meubles TV suspendus",
+      "tvStands": "Supports TV",
+      "mediaFurniture": "Meubles multimédia",
+      "baseCabinets": "Meubles bas",
+      "wallCabinets": "Meubles hauts",
+      "tallKitchenCabinets": "Colonnes de cuisine",
+      "worktops": "Plans de travail",
+      "kitchenCarts": "Desserte de cuisine",
+      "vanityUnits": "Meubles sous lavabo",
+      "tallBathroomCabinets": "Colonnes de salle de bain",
+      "bathroomCabinets": "Armoires de toilette",
+      "mirroredFurniture": "Meubles avec miroir",
+      "gardenSets": "Salons de jardin",
+      "gardenChairs": "Chaises de jardin",
+      "outdoorArmchairs": "Fauteuils d’extérieur",
+      "benches": "Bancs",
+      "loungeChairs": "Chaises longues",
+      "deckchairs": "Transats",
+      "childrenBeds": "Lits pour enfants",
+      "babyBeds": "Lits bébé",
+      "cradles": "Berceaux",
+      "childrenWardrobes": "Armoires pour enfants",
+      "childrenDesks": "Bureaux pour enfants",
+      "mirrors": "Miroirs",
+      "coatRacks": "Porte-manteaux",
+      "roomDividers": "Paravents",
+      "decorativeConsoles": "Consoles décoratives",
+      "magazineRacks": "Porte-revues",
+      "decorativeStands": "Supports décoratifs",
+      "diningTables": "Tables à manger",
+      "coffeeTables": "Tables basses",
+      "sideTables": "Tables d’appoint",
+      "nestingTables": "Tables gigognes",
+      "bedsideTables": "Tables de chevet",
+      "meetingTables": "Tables de réunion",
+      "gardenTables": "Tables de jardin",
+      "shelves": "Étagères",
+      "extendableTables": "Tables extensibles",
+      "consoleTables": "Tables consoles",
+      "foldingTables": "Tables pliantes",
+      "officeTables": "Tables de bureau",
+      "stools": "Tabourets",
+      "wallShelves": "Étagères murales",
+      "kitchenIslands": "Îlots de cuisine",
+      "barStools": "Tabourets de bar",
+      "bathroomShelves": "Étagères de salle de bain",
+      "childrenTablesChairs": "Tables et chaises enfants"
+    }
+  },
+  "selectionPage": {
+    "eyebrow": "Le regard Maison",
+    "title": "Bien ensemble.",
+    "highlight": "Tout naturellement.",
+    "description": "Des pièces à associer au gré de vos envies.",
+    "collection": {
+      "eyebrow": "La sélection du moment",
+      "title": "Des formes qui se répondent."
+    }
+  },
+  "cart": {
+    "add": {
+      "limit": "Limite de 10 exemplaires atteinte",
+      "button": "Ajouter au panier de démonstration",
+      "success": "Modèle ajouté.",
+      "viewCart": "Voir mon panier"
+    },
+    "loading": "Chargement du panier…",
+    "empty": {
+      "title": "Une place pour vos envies.",
+      "description": "Votre panier est vide. Découvrez les modèles de la collection."
+    },
+    "selection": "Votre sélection",
+    "summary": {
+      "title": "Récapitulatif",
+      "items": "Articles",
+      "notice": "Frais de transport régional et éventuelles prestations non inclus. Aucune transaction réelle.",
+      "checkout": "Préparer ma commande →",
+      "continueShopping": "Continuer ma sélection"
+    },
+    "removeLabel": "Retirer {name}"
+  },
+  "products": {
+    "inspiration": {
+      "name": "Salon Inspiration — exemple",
+      "images": {
+        "sofa": "Exemple de canapé pour un salon",
+        "armchair": "Exemple de fauteuil pour un coin détente"
+      },
+      "material": "Exemples de bois et de textile",
+      "description": "Exemple de galerie à trois images : ambiance de salon, canapé et fauteuil. Ces photos illustrent différentes inspirations, et non trois vues du même meuble. Devis à établir selon votre projet.",
+      "dimensions": "À définir selon le projet"
+    },
+    "ravina": {
+      "name": "Canapé Ravina",
+      "material": "Tissu et structure bois",
+      "description": "Des lignes accueillantes et une assise généreuse pour faire du salon le cœur de votre intérieur."
+    },
+    "soa": {
+      "name": "Fauteuil Soa",
+      "material": "Revêtement textile",
+      "description": "Une silhouette douce pour aménager un coin lecture ou compléter votre salon."
+    },
+    "tana": {
+      "name": "Ensemble Tana",
+      "description": "Un espace pour se retrouver, partager un repas et prolonger les conversations.",
+      "dimensions": "Table : 180 × 90 × 75 cm"
+    },
+    "materials": {
+      "woodTextile": "Bois et textile"
+    },
+    "aina": {
+      "name": "Chambre Aina",
+      "dimensions": "Couchage : 160 × 200 cm",
+      "description": "Des matières chaleureuses et des couleurs apaisantes pour une chambre qui invite au repos."
+    }
+  },
+  "favorites": {
+    "storageError": "Le stockage des favoris est bloqué dans ce navigateur.",
+    "empty": {
+      "title": "Gardez vos coups de cœur.",
+      "description": "Touchez le cœur sur une fiche du catalogue pour retrouver vos meubles ici."
+    },
+    "removeLabel": "Retirer {name} des favoris",
+    "addLabel": "Ajouter {name} aux favoris"
+  },
+  "carousel": {
+    "previousPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante",
+    "modelPrefix": "Illustration du modèle ",
+    "photosPrefix": "Photos de ",
+    "photoPrefix": "Photo ",
+    "previousPhotoPrefix": "Photo précédente de ",
+    "nextPhotoPrefix": "Photo suivante de ",
+    "projectPhotosPrefix": "Photos : ",
+    "previousProjects": "Réalisations précédentes",
+    "nextProjects": "Réalisations suivantes",
+    "illustrationAlt": "{name} — photo d’illustration",
+    "photosLabel": "Photos de {name}",
+    "photoPosition": "Photo {index} sur {count}",
+    "modelAlt": "Illustration du modèle {name}",
+    "previousPhotoLabel": "Photo précédente de {name}",
+    "nextPhotoLabel": "Photo suivante de {name}",
+    "projectPosition": "Réalisation {index} sur {count} : {name}"
+  },
+  "requestForm": {
+    "success": "Formulaire vérifié. Cette démonstration n’envoie ni n’enregistre votre demande.",
+    "orderTitle": "Votre demande de commande",
+    "quoteTitle": "Votre demande de devis",
+    "close": "Fermer le formulaire",
+    "notice": "Formulaire de démonstration : l’envoi sera activé ultérieurement.",
+    "contactTitle": "Vos coordonnées",
+    "contactHelp": "Renseignez au moins un moyen de contact : téléphone, email ou lien Facebook.",
+    "phone": "Numéro de téléphone",
+    "email": "Email",
+    "facebook": "Lien Facebook",
+    "contactError": "Ajoutez un numéro de téléphone, un email ou un lien Facebook pour continuer.",
+    "description": "Description *",
+    "descriptionPlaceholder": "Précisez les dimensions, la quantité, les finitions et le lieu de livraison souhaités…",
+    "submitOrder": "Tester la demande de commande",
+    "submitQuote": "Tester la demande de devis"
+  },
+  "checkout": {
+    "loading": "Chargement de votre sélection…",
+    "empty": {
+      "title": "Choisissez d’abord votre meuble.",
+      "description": "Ajoutez un modèle au panier pour découvrir le parcours de commande."
+    },
+    "success": "Simulation terminée. Aucune commande n’a été créée, aucune information personnelle n’a été envoyée et aucun paiement n’a été effectué.",
+    "notice": "Aperçu du parcours uniquement. Utilisez des coordonnées fictives. Un compte avec téléphone sera obligatoire pour une vraie commande.",
+    "contact": {
+      "title": "01. Vos coordonnées",
+      "name": "Nom complet",
+      "namePlaceholder": "Exemple : Client Démo"
+    },
+    "delivery": {
+      "title": "02. Votre livraison",
+      "destination": "Destination",
+      "region": "Région — Faritra",
+      "address": "Adresse et repères",
+      "regionalAddress": "Région et point de réception souhaité",
+      "addressPlaceholder": "Coordonnées fictives pour cet aperçu",
+      "localNotice": "Livraison gratuite sous réserve de confirmation de la zone desservie.",
+      "regionalNotice": "Dépôt gratuit chez le transporteur à Antananarivo. Le trajet jusqu’à votre région est à votre charge, payé au transporteur."
+    },
+    "payment": {
+      "title": "03. Paiement",
+      "description": "Pour la fabrication : 50 % avant démarrage, puis solde à réception ou après montage inclus. En région, le solde est payé directement à l’entreprise par Mobile Money.",
+      "notice": "Les modalités des articles en stock et des paniers mixtes seront précisées avant toute commande réelle."
+    },
+    "submit": "Tester le récapitulatif",
+    "summary": {
+      "subtotal": "Sous-total illustratif",
+      "notice": "Hors frais de transport régional et prestations éventuelles.",
+      "editCart": "Modifier le panier →"
+    }
+  },
+  "contactForm": {
+    "success": "Formulaire vérifié. Ceci est une démonstration : votre message n’a pas été envoyé ni enregistré.",
+    "notice": "Formulaire de démonstration — utilisez des informations fictives. L’envoi sera activé ultérieurement.",
+    "name": "Votre nom",
+    "phone": "Votre téléphone",
+    "project": "Votre projet",
+    "subjects": {
+      "quote": "Demande de devis",
+      "furniture": "Une question sur un meuble",
+      "custom": "Un projet de fabrication",
+      "delivery": "Livraison et montage",
+      "other": "Autre demande"
+    },
+    "message": "Votre message",
+    "messagePlaceholder": "Parlez-nous de votre projet…",
+    "submit": "Tester le formulaire",
+    "quoteTemplate": "Bonjour, je souhaite obtenir un devis pour le meuble « {name} ».\nDimensions souhaitées :\nQuantité :\nLieu de livraison :"
+  },
+  "productPage": {
+    "notFound": "Meuble introuvable",
+    "demoLabel": "· Modèle de démonstration",
+    "dimensions": "Dimensions indicatives",
+    "material": "Matière illustrative",
+    "availability": "Disponibilité simulée",
+    "notice": "Photos, caractéristiques et prix illustratifs. Le délai réel et les options seront précisés avec le catalogue définitif.",
+    "deliveryLink": "Livraison & modalités de commande →"
+  }
+}

@@ -1,8 +1,9 @@
+import { getTranslations } from "@/i18n/server";
 import type { Metadata } from "next";
 import "./catalogue.css";
 import { CatalogView } from "@/features/catalog/catalog-view";
 import { categories } from "@/features/catalog/data";
-export const metadata: Metadata = { title: "Catalogue" };
+export async function generateMetadata(): Promise<Metadata> { const t = await getTranslations(); return { title: t("navigation.catalog") }; }
 type Search = Record<string, string | string[] | undefined>;
 export default async function Catalogue({ searchParams }: { searchParams: Promise<Search> }) {
   const params = await searchParams;

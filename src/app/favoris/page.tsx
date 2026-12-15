@@ -1,4 +1,7 @@
+import { getTranslations } from "@/i18n/server";
 import type { Metadata } from "next";
 import { FavoritesView } from "@/features/catalog/favorites-view";
-export const metadata: Metadata = { title: "Mes favoris" };
-export default function FavoritesPage() { return <section className="section page-section"><div className="page-heading"><p className="eyebrow">Vos coups de cœur</p><h1>Mes favoris.</h1><p>Votre sélection est conservée dans ce navigateur, sans compte client.</p></div><FavoritesView/></section>; }
+export async function generateMetadata(): Promise<Metadata> { const t = await getTranslations(); return { title: t("navigation.favorites") }; }
+export default async function FavoritesPage() {
+  const t = await getTranslations();
+ return <section className="section page-section"><div className="page-heading"><p className="eyebrow">{t("favoritesPage.eyebrow")}</p><h1>{t("favoritesPage.title")}</h1><p>{t("favoritesPage.description")}</p></div><FavoritesView/></section>; }

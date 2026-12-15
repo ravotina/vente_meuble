@@ -30,7 +30,8 @@
 .about-intro h2,.about-contact h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.2;letter-spacing:-.035em;margin:20px 0}
 .about-section-label{font-size:.9375rem;color:#657369}
 .about-intro p+p{margin-top:20px}
-.about-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.about-methodology{border-top:1px solid #dcded6;padding:55px 0 75px}
+.about-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .about-service-grid article{background:#f4f3ee;display:flex;flex-direction:column}
 .about-service-image{position:relative;aspect-ratio:4/3}
 .about-service-copy{padding:28px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
