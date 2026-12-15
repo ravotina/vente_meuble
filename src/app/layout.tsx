@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./store.css";
 import "./header.css";
+import "./company.css";
 import { CartProvider } from "@/features/cart/cart-provider";
 import { StoreHeader } from "@/components/store-header";
 import { StoreFooter } from "@/components/store-footer";
