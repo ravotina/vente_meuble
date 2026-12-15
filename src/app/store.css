@@ -77,3 +77,23 @@ h1,h2,h3{font-weight:450}h1 em,h2 em{font-family:Georgia,serif;font-weight:400}
 
 .product-visual{border-radius:14px;overflow:hidden}
 .product-photo{border-radius:14px}
+.product-detail>*{min-width:0}
+.detail-gallery{align-self:start}
+.detail-gallery .detail-photo{aspect-ratio:0.92;min-height:0}
+.product-request{margin:28px 0;scroll-margin-top:130px}
+.product-request-actions{display:flex;flex-wrap:wrap;gap:12px}
+.product-request-quote{min-height:49px;height:auto;padding:14px 22px;border-radius:28px;border:1px solid var(--ink);font-size:1rem;white-space:normal}
+.product-request-backdrop{position:fixed;inset:0;z-index:110;background:#12251c99}
+.product-request-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:111;display:flex;flex-direction:column;width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:1px solid var(--sand);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 24px 80px #0004;overflow:hidden}
+.product-request-modal-header{position:relative;flex-shrink:0;padding:28px 72px 20px 28px;border-bottom:1px solid var(--sand)}
+.product-request-modal-header h2{font-size:1.5rem;line-height:1.3;letter-spacing:-.02em}
+.product-request-modal-header p{margin-top:8px;font-size:1rem;color:var(--soft-ink)}
+.product-request-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%}
+.product-request-form{min-height:0;padding:24px 28px;overflow-y:auto;overscroll-behavior:contain}
+.product-request-form>*{flex-shrink:0}
+.product-request-form>p{line-height:1.6}
+.product-request-contact{display:flex;flex-direction:column;gap:22px;min-width:0;margin:0;padding:0;border:0}
+.product-request-contact legend{padding:0 0 12px;font-size:1.125rem;font-weight:600}
+.product-request-contact p{font-size:1rem;line-height:1.6}
+.product-request-error{color:#9f2525}
+@media(max-width:600px){.product-request-actions>*{width:100%}.product-request-modal-header{padding:22px 64px 18px 20px}.product-request-modal-header h2{font-size:1.25rem}.product-request-form{padding:20px}}
