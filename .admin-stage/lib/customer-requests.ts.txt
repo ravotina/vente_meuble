@@ -1,0 +1,34 @@
+import "server-only";
+import { and, count, desc, eq } from "drizzle-orm";
+import { z } from "zod";
+import { requireAdmin } from "@/lib/admin-auth";
+import { getDb } from "@/lib/db";
+import { customerRequests } from "@/lib/db/schema";
+
+export const kindLabels = { commande: "Commande", devis: "Demande de devis" } as const;
+export const statusLabels = { new: "Nouvelle", read: "Lue", contacted: "Client contacté" } as const;
+export const emailLabels = { not_requested: "Aucun email renseigné", pending: "En attente d’envoi", sending: "Envoi en cours", sent: "Confirmation envoyée", failed: "Échec d’envoi — à relancer" } as const;
+
+export type RequestFilters = { kind?: "commande" | "devis"; status?: "new" | "read" | "contacted"; page: number };
+
+export async function listCustomerRequests(filters: RequestFilters) {
+  await requireAdmin();
+  const where = and(filters.kind ? eq(customerRequests.kind, filters.kind) : undefined, filters.status ? eq(customerRequests.status, filters.status) : undefined);
+  const db = getDb();
+  const [rows, totals] = await Promise.all([
+    db.select().from(customerRequests).where(where).orderBy(desc(customerRequests.createdAt), desc(customerRequests.id)).limit(25).offset((filters.page - 1) * 25),
+    db.select({ total: count() }).from(customerRequests).where(where),
+  ]);
+  return { rows, total: totals[0].total };
+}
+
+export async function getCustomerRequest(id: string) {
+  await requireAdmin();
+  if (!z.uuid().safeParse(id).success) return null;
+  const [request] = await getDb().select().from(customerRequests).where(eq(customerRequests.id, id)).limit(1);
+  return request ?? null;
+}
+
+export function formatRequestDate(date: Date) {
+  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: "Indian/Antananarivo" }).format(date);
+}

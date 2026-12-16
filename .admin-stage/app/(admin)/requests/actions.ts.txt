@@ -1,0 +1,30 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { and, eq, inArray, sql } from "drizzle-orm";
+import { z } from "zod";
+import { requireAdmin } from "@/lib/admin-auth";
+import { getDb } from "@/lib/db";
+import { customerRequests } from "@/lib/db/schema";
+
+export type RequestStatusState = { error?: string; success?: string };
+
+export async function updateRequestStatus(_previous: RequestStatusState, form: FormData): Promise<RequestStatusState> {
+  await requireAdmin();
+  const parsed = z.object({ id: z.uuid(), status: z.enum(["read", "contacted"]) }).safeParse({ id: form.get("id"), status: form.get("status") });
+  if (!parsed.success) return { error: "Demande ou statut invalide." };
+  const { id, status } = parsed.data;
+  try {
+    const [current] = await getDb().select({ id: customerRequests.id }).from(customerRequests).where(eq(customerRequests.id, id)).limit(1);
+    if (!current) return { error: "Cette demande n’existe plus." };
+    await getDb().update(customerRequests).set({
+      status,
+      readAt: sql`coalesce(${customerRequests.readAt}, now())`,
+      ...(status === "contacted" ? { contactedAt: sql`coalesce(${customerRequests.contactedAt}, now())` } : {}),
+      updatedAt: new Date(),
+    }).where(and(eq(customerRequests.id, id), inArray(customerRequests.status, status === "read" ? ["new"] : ["new", "read"])));
+  } catch { return { error: "La mise à jour a échoué. Réessayez." }; }
+  revalidatePath("/requests");
+  revalidatePath(`/requests/${id}`);
+  return { success: "Suivi de la demande mis à jour." };
+}

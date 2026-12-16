@@ -1,0 +1,59 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { connection } from "next/server";
+import { Button } from "@/components/ui/button";
+import { SkeletonTable } from "@/components/catalog-skeleton";
+import { RequestRefresh } from "@/components/request-refresh";
+import { formatRequestDate, kindLabels, listCustomerRequests, statusLabels, type RequestFilters } from "@/lib/customer-requests";
+
+export const metadata: Metadata = { title: "Commandes et devis" };
+type Params = Promise<Record<string, string | string[] | undefined>>;
+
+async function RequestsContent({ searchParams }: { searchParams: Params }) {
+  await connection();
+  const params = await searchParams;
+  const filters: RequestFilters = {
+    kind: params.kind === "commande" || params.kind === "devis" ? params.kind : undefined,
+    status: params.status === "new" || params.status === "read" || params.status === "contacted" ? params.status : undefined,
+    page: Math.min(4000, Math.max(1, Number.parseInt(String(params.page ?? "1"), 10) || 1)),
+  };
+  const { rows, total } = await listCustomerRequests(filters);
+  function pageUrl(page: number) {
+    const query = new URLSearchParams({ page: String(page) });
+    if (filters.kind) query.set("kind", filters.kind);
+    if (filters.status) query.set("status", filters.status);
+    return `/requests?${query}`;
+  }
+  return <>
+    <form action="/requests" className="flex flex-wrap items-end gap-3">
+      <label className="grid gap-1 text-sm">Type<select key={filters.kind ?? "all"} name="kind" defaultValue={filters.kind ?? ""} className="rounded-md border bg-background p-2"><option value="">Toutes les demandes</option><option value="commande">Commandes</option><option value="devis">Devis</option></select></label>
+      <label className="grid gap-1 text-sm">Statut<select key={filters.status ?? "all"} name="status" defaultValue={filters.status ?? ""} className="rounded-md border bg-background p-2"><option value="">Tous les statuts</option>{Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+      <Button type="submit">Filtrer</Button><RequestRefresh />
+    </form>
+    <p className="text-sm text-muted-foreground">{total} demande{total === 1 ? "" : "s"} — actualisation automatique toutes les 30 secondes.</p>
+    {rows.length === 0 ? <div className="rounded-xl border border-dashed p-10 text-center">Aucune demande pour ces filtres.</div> : <div className="overflow-x-auto rounded-xl border">
+      <table className="w-full text-left text-sm"><thead className="bg-muted/40"><tr><th className="p-4">Reçue le</th><th className="p-4">Type / produit</th><th className="p-4">Contact</th><th className="p-4">Statut</th><th className="p-4"><span className="sr-only">Consulter</span></th></tr></thead>
+        <tbody>{rows.map(request => <tr key={request.id} className="border-t">
+          <td className="whitespace-nowrap p-4">{formatRequestDate(request.createdAt)}</td>
+          <td className="p-4"><p className="font-medium">{kindLabels[request.kind]}</p><p className="text-muted-foreground">{request.productName}</p></td>
+          <td className="p-4"><p>{request.phone}</p><p className="break-all">{request.email}</p>{request.facebook && <p>Lien Facebook disponible</p>}</td>
+          <td className="p-4"><span className={request.status === "new" ? "rounded-full bg-blue-100 px-3 py-1 font-medium text-blue-900" : "text-muted-foreground"}>{statusLabels[request.status]}</span></td>
+          <td className="p-4"><Link className="whitespace-nowrap underline underline-offset-4" href={`/requests/${request.id}`} aria-label={`Lire la demande pour ${request.productName}`}>Lire la demande</Link></td>
+        </tr>)}</tbody>
+      </table>
+    </div>}
+    <nav aria-label="Pagination des demandes" className="flex items-center gap-4">
+      {filters.page > 1 && <Link className="underline" href={pageUrl(filters.page - 1)}>Précédent</Link>}
+      <span className="text-sm">Page {filters.page}</span>
+      {filters.page * 25 < total && <Link className="underline" href={pageUrl(filters.page + 1)}>Suivant</Link>}
+    </nav>
+  </>;
+}
+
+export default function RequestsPage({ searchParams }: { searchParams: Params }) {
+  return <main className="flex min-w-0 flex-1 flex-col gap-6 p-6 md:p-8">
+    <div><h1 className="text-2xl font-semibold tracking-tight">Commandes et devis</h1><p className="mt-2 text-sm text-muted-foreground">Consultez les demandes reçues et contactez les clients avec les coordonnées indiquées.</p></div>
+    <Suspense fallback={<SkeletonTable />}><RequestsContent searchParams={searchParams} /></Suspense>
+  </main>;
+}

@@ -14,7 +14,6 @@ export function CatalogSkeleton({ count = 6, listing = false }: { count?: number
         </div>
         <div><Skeleton className="h-5 w-24" /></div>
       </div>
-      <Skeleton className="product-quote-button rounded-md" />
     </article>)}
   </div>;
 }

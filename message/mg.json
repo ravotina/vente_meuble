@@ -522,11 +522,10 @@
     "projectPosition": "Asa vita {index} amin’ny {count} : {name}"
   },
   "requestForm": {
-    "success": "Voamarina ny taratasy. Tsy mandefa na mitahiry ny fangatahanao ity santionany ity.",
+    "success": "Voaray tsara ny fangatahanao. Hifandray aminao tsy ho ela ny tompon’andraikitra amin’ny alalan’ny fifandraisana nomenao.",
     "orderTitle": "Ny fangatahana kaomandinao",
     "quoteTitle": "Ny fangatahana tombam-bidinao",
     "close": "Hanakatona ny taratasy",
-    "notice": "Taratasy santionany : ho azo alefa any aoriana.",
     "contactTitle": "Ny fifandraisana aminao",
     "contactHelp": "Fenoy farafahakeliny ny iray : laharana finday, email na rohy Facebook.",
     "phone": "Laharana finday",
@@ -534,9 +533,27 @@
     "facebook": "Rohy Facebook",
     "contactError": "Ampidiro ny laharana finday, email na rohy Facebook hanohizana.",
     "description": "Fanazavana *",
+    "descriptionOptional": "Fanazavana (tsy voatery)",
     "descriptionPlaceholder": "Lazao ny refy, ny isany, ny famaranana ary ny toerana hanaterana tianao…",
     "submitOrder": "Handefa ny fangatahana kaomandy",
-    "submitQuote": "Handefa ny fangatahana tombam-bidy"
+    "submitQuote": "Handefa ny fangatahana tombam-bidy",
+    "successTitle": "Voaray ny fangatahana",
+    "confirmClose": "Ekena",
+    "sending": "Mandefa…",
+    "emailSent": "Nisy email fanamafisana nalefa taminao.",
+    "emailPending": "Voatahiry tsara ny fangatahanao, saingy mbola tsy afaka nalefa ny email fanamafisana.",
+    "errors": {
+      "invalid": "Hamarino ny fampahalalana ao amin’ny taratasy.",
+      "phone": "Ampidiro ny laharana finday marina (tarehintsoratra 8 hatramin’ny 20).",
+      "email": "Ampidiro ny adiresy email marina.",
+      "facebook": "Ampidiro ny rohy mankany amin’ny kaonty Facebook marina.",
+      "description": "Ho an’ny tombam-bidy, soraty ny fanazavana misy tarehintsoratra 10 farafahakeliny, ary tsy mihoatra ny 2 000.",
+      "changed": "Efa voatahiry ny fangatahana amin’io laharana io. Akatony ary sokafy indray ny taratasy raha hanao fangatahana vaovao.",
+      "productUnavailable": "Tsy misy intsony ity vokatra ity. Avereno sokafana ny katalaogy.",
+      "rateLimit": "Efa nisy fangatahana maromaro tamin’ireo fifandraisana ireo. Andramo indray afaka adiny iray.",
+      "save": "Tsy voatahiry ny fangatahana. Andramo indray afaka fotoana fohy.",
+      "network": "Tsy azo ny fanamafisana. Hamarino ny fifandraisana amin’ny internet ary andramo indray: tsy hotahirizina indroa ny fangatahanao."
+    }
   },
   "contactForm": {
     "success": "Voamarina ny taratasy. Santionany ity : tsy nalefa na voatahiry ny hafatrao.",
@@ -563,5 +580,15 @@
     "material": "Akora ho fanoharana",
     "availability": "Fisiana santionany",
     "notice": "Sary, toetra ary vidiny ho fanoharana. Hofaritana miaraka amin’ny katalaogy farany ny fe-potoana sy ny safidy tena izy."
+  },
+  "requestEmail": {
+    "orderSubject": "Maison — Voaray ny fangatahana kaomandinao",
+    "quoteSubject": "Maison — Voaray ny fangatahana tombam-bidinao",
+    "greeting": "Manao ahoana,",
+    "orderReceived": "Voaray tsara ny fangatahana kaomandinao momba ny « {product} ».",
+    "quoteReceived": "Voaray tsara ny fangatahana tombam-bidinao momba ny « {product} ».",
+    "reference": "Laharan’ny fangatahanao : {reference}",
+    "followUp": "Hifandray aminao tsy ho ela ny tompon’andraikitra mba hiresahana ny antsipiriany sy ny tohiny.",
+    "signature": "Misaotra anao,\nNy ekipan’ny Maison"
   }
 }

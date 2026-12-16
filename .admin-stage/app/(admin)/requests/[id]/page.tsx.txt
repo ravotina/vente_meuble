@@ -1,0 +1,43 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Button } from "@/components/ui/button";
+import { SkeletonTable } from "@/components/catalog-skeleton";
+import { RequestStatusActions } from "@/components/request-status-actions";
+import { emailLabels, formatRequestDate, getCustomerRequest, kindLabels, statusLabels } from "@/lib/customer-requests";
+
+export const metadata: Metadata = { title: "Détail de la demande" };
+
+async function RequestDetail({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
+  const { id } = await params;
+  const request = await getCustomerRequest(id);
+  if (!request) notFound();
+  return <>
+    <div><p className="text-sm text-muted-foreground">{formatRequestDate(request.createdAt)} · {statusLabels[request.status]}</p><h1 className="mt-2 text-2xl font-semibold">{kindLabels[request.kind]}</h1><p className="mt-2 break-all text-xs text-muted-foreground">Référence : {request.id}</p></div>
+    <div className="grid gap-6 lg:grid-cols-2">
+      <section className="space-y-4 rounded-xl border p-6"><h2 className="text-lg font-medium">Produit demandé</h2><p>{request.productName}</p><p className="text-sm text-muted-foreground">Prix affiché lors de la demande : {new Intl.NumberFormat("fr-MG").format(request.productPrice)} Ar</p>
+        {request.productId && <Link href={`/products/${request.productId}/edit`} className="inline-block text-sm underline">Voir le produit dans le catalogue</Link>}
+        <h2 className="pt-2 text-lg font-medium">Description du client</h2><p className="whitespace-pre-wrap break-words">{request.description || "Aucune précision ajoutée."}</p>
+      </section>
+      <section className="space-y-4 rounded-xl border p-6"><h2 className="text-lg font-medium">Contacter le client</h2>
+        {request.phone && <div><p className="mb-1 text-sm text-muted-foreground">Téléphone</p><Button nativeButton={false} render={<a href={`tel:${request.phone.replace(/[^+0-9]/g, "")}`} />} variant="outline">Appeler {request.phone}</Button></div>}
+        {request.email && <div><p className="mb-1 text-sm text-muted-foreground">Email</p><a className="break-all underline" href={`mailto:${request.email}`}>{request.email}</a></div>}
+        {request.facebook && <div><p className="mb-1 text-sm text-muted-foreground">Facebook</p><a className="break-all underline" href={request.facebook} target="_blank" rel="noopener noreferrer">Ouvrir le profil Facebook</a></div>}
+        <p className="text-sm text-muted-foreground">Langue : {request.locale === "mg" ? "Malagasy" : "Français"}</p>
+        <p className="text-sm">Email de confirmation : {emailLabels[request.emailStatus]}{request.emailSentAt ? ` (${formatRequestDate(request.emailSentAt)})` : ""}</p>
+      </section>
+    </div>
+    <section className="space-y-4 rounded-xl border p-6"><h2 className="text-lg font-medium">Suivi</h2>
+      {request.readAt && <p className="text-sm text-muted-foreground">Lue le {formatRequestDate(request.readAt)}</p>}
+      {request.contactedAt && <p className="text-sm text-muted-foreground">Client contacté le {formatRequestDate(request.contactedAt)}</p>}
+      <RequestStatusActions id={request.id} status={request.status} />
+    </section>
+  </>;
+}
+
+export default function RequestPage({ params }: { params: Promise<{ id: string }> }) {
+  return <main className="flex min-w-0 flex-1 flex-col gap-6 p-6 md:p-8"><Link href="/requests" className="w-fit text-sm underline">← Toutes les demandes</Link><Suspense fallback={<SkeletonTable />}><RequestDetail params={params} /></Suspense></main>;
+}
