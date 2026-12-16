@@ -18,7 +18,7 @@ export function ProductGallery({ product }: { product: Product }) {
 function ProductPhoto({ product, photo }: { product: Product; photo: { src: string; alt: string } }) {
   const t = useTranslations();
 
-  return <Link href={"/produits/" + product.slug} className="product-photo"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 480px) 100vw, (max-width: 1000px) 50vw, 33vw" draggable={false}/><span className="product-tag">{product.madeToOrder ? t("navigation.customOrder") : t("common.availability.inStock")}</span><span className="product-arrow"><ArrowUpRight size={20}/></span></Link>;
+  return <Link href={"/catalogue/" + encodeURIComponent(product.slug)} className="product-photo"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 480px) 100vw, (max-width: 1000px) 50vw, 33vw" draggable={false}/><span className="product-tag">{product.madeToOrder ? t("navigation.customOrder") : t("common.availability.inStock")}</span><span className="product-arrow"><ArrowUpRight size={20}/></span></Link>;
 }
 function MultiplePhotos({ product, photos }: { product: Product; photos: { src: string; alt: string }[] }) {
   const t = useTranslations();

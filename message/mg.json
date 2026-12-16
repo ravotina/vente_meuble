@@ -1,27 +1,19 @@
 {
   "navigation": {
     "skip": "Hankany amin’ny votoaty",
-    "selection": "Ny safidinay",
     "projects": "Ny asa vitanay",
     "about": "Momba anay",
-    "cart": "Ny haronako",
     "customOrder": "Araka ny kaomandy",
     "home": "Fandraisana",
     "catalog": "Katalaogy",
     "contact": "Fifandraisana",
     "homeLabel": "Maison, fandraisana",
     "label": "Fizahana fototra",
-    "account": "Ny kaontiko",
     "closeMenu": "Hanakatona ny menio",
     "openMenu": "Hanokatra ny menio",
     "allCatalog": "Ny katalaogy manontolo",
     "closeCategories": "Hanakatona ny sokajy",
     "mobileMenu": "Menio amin’ny finday",
-    "findStore": "Hitady fivarotana",
-    "help": "Fanampiana",
-    "join": "Hiditra ho mpikambana",
-    "checkout": "Hanomana ny kaomandiko",
-    "favorites": "Ny tiako",
     "language": "Fitenin’ny tranonkala"
   },
   "notFound": {
@@ -79,21 +71,16 @@
       "title": "Trano iray izay",
       "highlight": "mifanaraka aminao.",
       "description": "Zoro famakiana, latabatra lehibe na efitra handraisana vahiny. Makà fotoana hisafidianana ireo fanaka mifanaraka tsara amin’ny tranonao.",
-      "paymentNote": "* Fanamboarana : 50 % alohan’ny hanombohana, ary ny ambiny rehefa aterina, aorian’ny fametrahana raha tafiditra izany, na rehefa voaray any amin’ny faritra.",
-      "terms": "Hijery ny fepetra."
+      "paymentNote": "* Fanamboarana : 50 % alohan’ny hanombohana, ary ny ambiny rehefa aterina, aorian’ny fametrahana raha tafiditra izany, na rehefa voaray any amin’ny faritra."
     }
   },
   "common": {
     "actions": {
       "discoverCatalog": "Hijery ny katalaoginay",
       "exploreCatalog": "Hijery ny katalaogy",
-      "viewSelection": "Hijery ny safidinay",
       "discussInterior": "Andao hiresaka ny ao an-tranonao",
       "contact": "Hifandray aminay",
-      "prepareOrder": "Hanomana kaomandy",
       "discussProject": "Andao hiresaka ny tetikasanao",
-      "remove": "Hanala",
-      "add": "Hampiditra",
       "requestQuote": "Hangataka tombam-bidy",
       "order": "Hanafatra",
       "viewCatalog": "Hijery ny katalaogy"
@@ -124,10 +111,7 @@
       "madagascar": "Madagasikara",
       "antananarivo": "Antananarivo"
     },
-    "demoSuffix": "· Santionany",
-    "quantity": "Isany",
     "allOptions": "Rehetra",
-    "demo": "Santionany",
     "breadcrumb": "Lalana fizahana"
   },
   "social": {
@@ -145,11 +129,9 @@
     "location": "Madagasikara · Vidiny amin’ny ariary",
     "explore": "Hijery",
     "support": "Hanampy anao",
-    "delivery": "Fanaterana sy kaomandy",
     "ctaTitle": "Atitany mifanaraka aminao.",
     "cta": "Hahita aingam-panahy",
-    "copyright": "Maison · Santionan’ny fivarotana",
-    "demoNote": "Ho avy tsy ho ela ny fandoavam-bola tena izy sy ny kaontin’ny mpanjifa."
+    "copyright": "Maison · Santionan’ny fivarotana"
   },
   "catalog": {
     "allFurniture": "Ny fanaka rehetra",
@@ -166,8 +148,7 @@
       "diningRoom": "Latabatra sy efitra fisakafoana"
     },
     "promo": {
-      "description": "Fanaka efa misy na amboarina araka ny kaomandy.",
-      "cta": "Hijery ny fepetra"
+      "description": "Fanaka efa misy na amboarina araka ny kaomandy."
     },
     "label": "Katalaogin’ny fanaka",
     "filters": {
@@ -283,65 +264,7 @@
     "location": {
       "title": "Aiza no misy anay",
       "description": "Ho avy ny adiresin’ny efitra fampirantiana, ny ora fisokafana ary ny fifandraisana."
-    },
-    "deliveryLink": "Hijery ny fepetra fanaterana →"
-  },
-  "checkoutPage": {
-    "eyebrow": "Ny dingana manaraka",
-    "title": "Ho tonga ao aminao tsy ho ela.",
-    "description": "Andramo ny fizotry ny kaomandy amin’ity santionany ity."
-  },
-  "accountPage": {
-    "eyebrow": "Tongasoa eto amin’ny Maison",
-    "title": "Ny toerana ho anao,",
-    "highlight": "ho avy eto tsy ho ela.",
-    "description": "Mbola tsy azo atao ny mamorona kaonty sy miditra amin’ity santionany ity.",
-    "notice": "Ho an’ny kaomandy ho avy dia tsy maintsy manana kaonty misy laharana finday. Tsy misy anarana fidirana na tenimiafina angatahina amin’izao."
-  },
-  "favoritesPage": {
-    "eyebrow": "Ireo nahasarika anao",
-    "title": "Ny tiako.",
-    "description": "Voatahiry amin’ity navigateur ity ny safidinao, tsy mila kaonty."
-  },
-  "deliveryPage": {
-    "eyebrow": "Miaraka aminao, hatrany an-tranonao",
-    "highlight": "Ny lalana mety.",
-    "description": "Fepetra mazava hanomanana ny fividiananao eto Madagasikara.",
-    "local": {
-      "eyebrow": "01 / Antananarivo",
-      "title": "Eo am-baravaranao.",
-      "description": "Maimaim-poana ny fanaterana ao anatin’ny faritra mbola hofaritana. Ny adiresinao sy ny fahafahana miditra no hanamarinana izany."
-    },
-    "regional": {
-      "eyebrow": "02 / Faritra",
-      "title": "Mankany amin’ny faritra misy anao.",
-      "description": "Maimaim-poana ny fitondrana any amin’ny mpitatitra eto Antananarivo. Ny mpanjifa no mandoa amin’ny mpitatitra ny saran-dalana hatrany amin’ny toerana handraisana : tsy tafiditra amin’ny vidin’ny fanaka izany."
-    },
-    "payment": {
-      "eyebrow": "03 / Fanamboarana",
-      "title": "50 % aloha, avy eo 50 %.",
-      "description": "Hamarinina ny fandraisana ny vola mialoha vao manamboatra. Aloavana ny ambiny rehefa aterina, aorian’ny fametrahana raha tafiditra izany, na rehefa voaray any amin’ny mpitatitra any amin’ny faritra."
-    },
-    "faq": {
-      "title": "Valin’ny fanontanianao.",
-      "regionalPayment": {
-        "question": "Ahoana no handoavana ny ambiny any amin’ny faritra ?",
-        "answer": "Mivantana amin’ny orinasa amin’ny Mobile Money rehefa mandray ny fanaka. Tsy mandray io vola ambiny io ho an’ny orinasa ny mpitatitra."
-      },
-      "paymentProof": {
-        "question": "Manamarina ny fandoavako ve ny pikantsary ?",
-        "answer": "Tsia. Fanambarana ihany ny laharan’ny fandoavana na pikantsary : rehefa voamarin’ny orinasa fa voaray ny vola vao ekena ny fandoavana."
-      },
-      "assembly": {
-        "question": "Tafiditra foana ve ny fametrahana ?",
-        "answer": "Hofaritana isaky ny kaomandy ny tolotra sy ny fepetra. Raha tafiditra ny fametrahana dia aorian’izany no andoavana ny ambiny."
-      },
-      "ordering": {
-        "question": "Efa afaka manao kaomandy tena izy ve aho ?",
-        "answer": "Santionany ity kinova ity. Mbola tsy misy fandoavam-bola, kaontin’ny mpanjifa na fandefasana kaomandy tena izy."
-      }
-    },
-    "cta": "Misy fanontaniana hafa ? Mifandraisa aminay"
+    }
   },
   "customOrderPage": {
     "hero": {
@@ -383,10 +306,6 @@
       "terms": "Hijery ny fepetra rehetra →",
       "cta": "Hanomana kaomandy →"
     }
-  },
-  "cartPage": {
-    "eyebrow": "Miharihary ny fanirianao",
-    "title": "Ny haronako."
   },
   "projectsPage": {
     "examples": {
@@ -548,38 +467,6 @@
       "childrenTablesChairs": "Latabatra sy seza ho an’ny ankizy"
     }
   },
-  "selectionPage": {
-    "eyebrow": "Ny fomba fijerin’ny Maison",
-    "title": "Mifanaraka tsara.",
-    "highlight": "Amin’ny fomba voajanahary.",
-    "description": "Fanaka azo ampifanarahana araka ny fanirianao.",
-    "collection": {
-      "eyebrow": "Ny safidy amin’izao fotoana izao",
-      "title": "Endrika mifameno."
-    }
-  },
-  "cart": {
-    "add": {
-      "limit": "Tratra ny fetra 10 isa",
-      "button": "Hampiditra ao amin’ny harona santionany",
-      "success": "Tafiditra ilay fanaka.",
-      "viewCart": "Hijery ny haronako"
-    },
-    "loading": "Eo am-pampidirana ny harona…",
-    "empty": {
-      "title": "Toerana ho an’ny fanirianao.",
-      "description": "Foana ny haronanao. Jereo ireo fanaka atolotray."
-    },
-    "selection": "Ny safidinao",
-    "summary": {
-      "title": "Famintinana",
-      "items": "Entana",
-      "notice": "Tsy tafiditra ny saram-pitaterana any amin’ny faritra sy ny tolotra fanampiny. Tsy misy fifanakalozam-bola tena izy.",
-      "checkout": "Hanomana ny kaomandiko →",
-      "continueShopping": "Hanohy hisafidy"
-    },
-    "removeLabel": "Hanala an’i {name}"
-  },
   "products": {
     "inspiration": {
       "name": "Salon Inspiration — santionany",
@@ -615,15 +502,6 @@
       "description": "Akora mafana sy loko mampitony ho an’ny efitra manasa hiala sasatra."
     }
   },
-  "favorites": {
-    "storageError": "Voasakana amin’ity navigateur ity ny fitahirizana ny tiana.",
-    "empty": {
-      "title": "Tehirizo ireo nahasarika anao.",
-      "description": "Tsindrio ny fo eo amin’ny fanaka ao amin’ny katalaogy hahitanao azy eto."
-    },
-    "removeLabel": "Hanala an’i {name} amin’ny tiana",
-    "addLabel": "Hampiditra an’i {name} amin’ny tiana"
-  },
   "carousel": {
     "previousPhoto": "Sary teo aloha",
     "nextPhoto": "Sary manaraka",
@@ -657,43 +535,8 @@
     "contactError": "Ampidiro ny laharana finday, email na rohy Facebook hanohizana.",
     "description": "Fanazavana *",
     "descriptionPlaceholder": "Lazao ny refy, ny isany, ny famaranana ary ny toerana hanaterana tianao…",
-    "submitOrder": "Hanandrana ny fangatahana kaomandy",
-    "submitQuote": "Hanandrana ny fangatahana tombam-bidy"
-  },
-  "checkout": {
-    "loading": "Eo am-pampidirana ny safidinao…",
-    "empty": {
-      "title": "Safidio aloha ny fanakao.",
-      "description": "Ampidiro ao amin’ny harona ny fanaka iray hijerena ny fizotry ny kaomandy."
-    },
-    "success": "Vita ny fanandramana. Tsy nisy kaomandy noforonina, tsy nisy mombamomba anao nalefa ary tsy nisy vola naloa.",
-    "notice": "Santionan’ny fizotry ny kaomandy ihany. Mampiasà fifandraisana foronina. Ilaina ny kaonty misy finday raha hanao kaomandy tena izy.",
-    "contact": {
-      "title": "01. Ny fifandraisana aminao",
-      "name": "Anarana feno",
-      "namePlaceholder": "Ohatra : Mpanjifa Santionany"
-    },
-    "delivery": {
-      "title": "02. Ny fanaterana anao",
-      "destination": "Toerana haleha",
-      "region": "Faritra",
-      "address": "Adiresy sy famantarana",
-      "regionalAddress": "Faritra sy toerana handraisana tianao",
-      "addressPlaceholder": "Fifandraisana foronina ho an’ity santionany ity",
-      "localNotice": "Maimaim-poana ny fanaterana raha voamarina fa ao amin’ny faritra iasana.",
-      "regionalNotice": "Maimaim-poana ny fitondrana any amin’ny mpitatitra eto Antananarivo. Ianao no mandoa amin’ny mpitatitra ny saran-dalana mankany amin’ny faritra misy anao."
-    },
-    "payment": {
-      "title": "03. Fandoavana",
-      "description": "Ho an’ny fanamboarana : 50 % alohan’ny hanombohana, ary ny ambiny rehefa voaray na aorian’ny fametrahana raha tafiditra izany. Any amin’ny faritra, aloa mivantana amin’ny orinasa amin’ny Mobile Money ny ambiny.",
-      "notice": "Hofaritana alohan’ny kaomandy tena izy ny fepetran’ny entana efa misy sy ny harona mifangaro."
-    },
-    "submit": "Hanandrana ny famintinana",
-    "summary": {
-      "subtotal": "Fitambaran’ny vidiny ho fanoharana",
-      "notice": "Tsy tafiditra ny saram-pitaterana any amin’ny faritra sy ny tolotra fanampiny.",
-      "editCart": "Hanova ny harona →"
-    }
+    "submitOrder": "Handefa ny fangatahana kaomandy",
+    "submitQuote": "Handefa ny fangatahana tombam-bidy"
   },
   "contactForm": {
     "success": "Voamarina ny taratasy. Santionany ity : tsy nalefa na voatahiry ny hafatrao.",
@@ -719,7 +562,6 @@
     "dimensions": "Refy ho fanoharana",
     "material": "Akora ho fanoharana",
     "availability": "Fisiana santionany",
-    "notice": "Sary, toetra ary vidiny ho fanoharana. Hofaritana miaraka amin’ny katalaogy farany ny fe-potoana sy ny safidy tena izy.",
-    "deliveryLink": "Fanaterana sy fepetran’ny kaomandy →"
+    "notice": "Sary, toetra ary vidiny ho fanoharana. Hofaritana miaraka amin’ny katalaogy farany ny fe-potoana sy ny safidy tena izy."
   }
 }

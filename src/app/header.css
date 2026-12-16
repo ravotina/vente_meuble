@@ -53,9 +53,6 @@
 .retail-mobile-catalog .retail-mobile-catalog-all{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:.9375rem;font-weight:600;color:#171717}
 .retail-icon[data-slot=button]:hover{background:#f1f1f1;color:#171717}
 .product-visual{position:relative}
-.favorite-button{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 1px 6px #0001}
-.favorite-button:hover{background:#eee}
-.favorite-error{position:absolute;bottom:10px;left:10px;right:10px;font-size:13px;background:white;padding:10px;color:#862b14}
 .product-tag{max-width:calc(100% - 78px)}
 @media(max-width:1450px){.retail-main{gap:18px;grid-template-columns:150px 1fr auto}.retail-nav{justify-content:center;gap:16px}.retail-nav>a{font-size:1rem}.retail-search{width:165px}.retail-actions{gap:7px}.retail-signature span{display:none}}
 @media(max-width:1200px){.retail-nav{display:none}.retail-main{grid-template-columns:1fr auto;min-height:82px}.retail-menu-toggle{display:grid}.retail-mega,.retail-backdrop{display:none}.retail-mobile-panel{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:white;padding:16px 6% 28px;max-height:calc(100dvh - 130px);overflow:auto;border-bottom:1px solid #ddd;box-shadow:0 15px 25px #0002}.retail-mobile-panel>a{display:flex;justify-content:space-between;align-items:center;padding:13px 0;font-size:1rem;border-bottom:1px solid #eee}.retail-mobile-panel .retail-search{width:100%;margin-bottom:12px}}
@@ -64,8 +61,7 @@
 
 .retail-nav>a[aria-current="page"]:after{transform:scaleX(1)}
 
-/* Compact mobile header, with utility links available inside the menu. */
-.retail-account-mobile{display:none}
+/* Compact mobile header. */
 @media(max-width:650px){
   .retail-utility{display:none}
   .retail-main{min-height:64px;padding:0 16px}
@@ -73,8 +69,6 @@
   .retail-actions{gap:2px}
   .retail-icon{min-width:36px;min-height:42px}
   .retail-icon svg{width:21px;height:21px}
-  .retail-account-mobile{display:grid}
-  .retail-favorites-link{display:none}
   .retail-mobile-panel{max-height:calc(100dvh - 64px)}
   .demo-note{font-size:.8125rem;padding:5px 12px;line-height:1.4}
 }

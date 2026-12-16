@@ -120,7 +120,7 @@ La page contact comprendra :
 - Un formulaire avec nom, coordonnées, sujet et message.
 - La possibilité d’indiquer une référence produit ou un numéro de commande.
 Une confirmation sera affichée après l’envoi du formulaire. Une demande de contact ou de devis ne constituera pas automatiquement une commande.
-5.7. Fiches produits — /produits/[slug]
+5.7. Fiches produits — /catalogue/[slug]
 Chaque meuble disposera d’une page dédiée, accessible depuis le catalogue ou la sélection.
 Information	Description
 Nom et référence	Identification du meuble

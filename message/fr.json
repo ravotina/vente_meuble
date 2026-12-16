@@ -1,27 +1,19 @@
 {
   "navigation": {
     "skip": "Aller au contenu",
-    "selection": "Notre sélection",
     "projects": "Nos réalisations",
     "about": "À propos",
-    "cart": "Mon panier",
     "customOrder": "Sur commande",
     "home": "Accueil",
     "catalog": "Catalogue",
     "contact": "Contact",
     "homeLabel": "Maison, accueil",
     "label": "Navigation principale",
-    "account": "Mon compte",
     "closeMenu": "Fermer le menu",
     "openMenu": "Ouvrir le menu",
     "allCatalog": "Tout le catalogue",
     "closeCategories": "Fermer les catégories",
     "mobileMenu": "Menu mobile",
-    "findStore": "Trouver un magasin",
-    "help": "Aide",
-    "join": "Rejoins-nous",
-    "checkout": "Préparer ma commande",
-    "favorites": "Mes favoris",
     "language": "Langue du site"
   },
   "notFound": {
@@ -79,21 +71,16 @@
       "title": "Une maison qui",
       "highlight": "vous ressemble.",
       "description": "Un coin lecture, une grande tablée ou un salon pour recevoir. Prenez le temps de choisir les meubles qui trouvent naturellement leur place chez vous.",
-      "paymentNote": "* Fabrication : 50 % avant démarrage, puis solde à la livraison, après montage inclus ou à réception en région.",
-      "terms": "Voir les modalités."
+      "paymentNote": "* Fabrication : 50 % avant démarrage, puis solde à la livraison, après montage inclus ou à réception en région."
     }
   },
   "common": {
     "actions": {
       "discoverCatalog": "Découvrir notre catalogue",
       "exploreCatalog": "Explorer le catalogue",
-      "viewSelection": "Voir la sélection",
       "discussInterior": "Parlons de votre intérieur",
       "contact": "Nous contacter",
-      "prepareOrder": "Préparer une commande",
       "discussProject": "Parlons de votre projet",
-      "remove": "Retirer",
-      "add": "Ajouter",
       "requestQuote": "Demander un devis",
       "order": "Commander",
       "viewCatalog": "Voir le catalogue"
@@ -124,10 +111,7 @@
       "madagascar": "Madagascar",
       "antananarivo": "Antananarivo"
     },
-    "demoSuffix": "· Démonstration",
-    "quantity": "Quantité",
     "allOptions": "Toutes",
-    "demo": "Démonstration",
     "breadcrumb": "Fil d’Ariane"
   },
   "social": {
@@ -145,11 +129,9 @@
     "location": "Madagascar · Prix en ariary",
     "explore": "Explorer",
     "support": "Vous accompagner",
-    "delivery": "Livraison & commandes",
     "ctaTitle": "Un intérieur qui vous ressemble.",
     "cta": "Trouver votre inspiration",
-    "copyright": "Maison · Maquette de boutique",
-    "demoNote": "Paiement réel et comptes clients bientôt disponibles."
+    "copyright": "Maison · Maquette de boutique"
   },
   "catalog": {
     "allFurniture": "Tous les meubles",
@@ -166,8 +148,7 @@
       "diningRoom": "Tables et salle à manger"
     },
     "promo": {
-      "description": "Du mobilier en stock ou fabriqué sur commande.",
-      "cta": "Découvrir les modalités"
+      "description": "Du mobilier en stock ou fabriqué sur commande."
     },
     "label": "Catalogue de meubles",
     "filters": {
@@ -283,65 +264,7 @@
     "location": {
       "title": "Nous trouver",
       "description": "Adresse du showroom, horaires et coordonnées à venir."
-    },
-    "deliveryLink": "Consulter les modalités de livraison →"
-  },
-  "checkoutPage": {
-    "eyebrow": "La prochaine étape",
-    "title": "Bientôt chez vous.",
-    "description": "Découvrez le parcours de commande en mode démonstration."
-  },
-  "accountPage": {
-    "eyebrow": "Bienvenue chez Maison",
-    "title": "Votre espace,",
-    "highlight": "bientôt ici.",
-    "description": "La création de compte et la connexion ne sont pas encore disponibles dans cette démonstration.",
-    "notice": "Pour les futures commandes, un compte avec numéro de téléphone sera obligatoire. Aucun identifiant ni mot de passe n’est demandé pour le moment."
-  },
-  "favoritesPage": {
-    "eyebrow": "Vos coups de cœur",
-    "title": "Mes favoris.",
-    "description": "Votre sélection est conservée dans ce navigateur, sans compte client."
-  },
-  "deliveryPage": {
-    "eyebrow": "À vos côtés, jusqu’à chez vous",
-    "highlight": "Le bon chemin.",
-    "description": "Des modalités claires pour préparer votre achat à Madagascar.",
-    "local": {
-      "eyebrow": "01 / Antananarivo",
-      "title": "À votre porte.",
-      "description": "La livraison est gratuite dans une zone qui reste à délimiter. Votre adresse et les conditions d’accès permettront de confirmer la prise en charge."
-    },
-    "regional": {
-      "eyebrow": "02 / Faritra",
-      "title": "Vers votre région.",
-      "description": "Le dépôt chez le transporteur à Antananarivo est gratuit. Le trajet jusqu’à destination est payé par le client au transporteur : ces frais ne sont pas inclus dans le prix du meuble."
-    },
-    "payment": {
-      "eyebrow": "03 / Fabrication",
-      "title": "50 % puis 50 %.",
-      "description": "L’acompte est vérifié avant fabrication. Le solde est réglé à la livraison, après montage s’il est inclus, ou à réception auprès du transporteur en région."
-    },
-    "faq": {
-      "title": "Les réponses à vos questions.",
-      "regionalPayment": {
-        "question": "Comment régler le solde en région ?",
-        "answer": "Directement à l’entreprise par Mobile Money au moment de recevoir le meuble. Le transporteur n’encaisse pas ce solde pour l’entreprise."
-      },
-      "paymentProof": {
-        "question": "Une capture confirme-t-elle mon paiement ?",
-        "answer": "Non. Une référence ou une capture est une déclaration : le paiement est confirmé après vérification effective de l’encaissement par l’entreprise."
-      },
-      "assembly": {
-        "question": "Le montage est-il toujours inclus ?",
-        "answer": "Les prestations et leurs conditions seront indiquées pour chaque commande. Lorsqu’un montage est inclus, le solde est réglé après ce montage."
-      },
-      "ordering": {
-        "question": "Puis-je déjà passer une vraie commande ?",
-        "answer": "Cette version est une démonstration. Aucun paiement, compte client ou envoi de commande réel n’est encore disponible."
-      }
-    },
-    "cta": "Une autre question ? Contactez-nous"
+    }
   },
   "customOrderPage": {
     "hero": {
@@ -383,10 +306,6 @@
       "terms": "Consulter toutes les modalités →",
       "cta": "Préparer une commande →"
     }
-  },
-  "cartPage": {
-    "eyebrow": "Vos envies prennent forme",
-    "title": "Mon panier."
   },
   "projectsPage": {
     "examples": {
@@ -548,38 +467,6 @@
       "childrenTablesChairs": "Tables et chaises enfants"
     }
   },
-  "selectionPage": {
-    "eyebrow": "Le regard Maison",
-    "title": "Bien ensemble.",
-    "highlight": "Tout naturellement.",
-    "description": "Des pièces à associer au gré de vos envies.",
-    "collection": {
-      "eyebrow": "La sélection du moment",
-      "title": "Des formes qui se répondent."
-    }
-  },
-  "cart": {
-    "add": {
-      "limit": "Limite de 10 exemplaires atteinte",
-      "button": "Ajouter au panier de démonstration",
-      "success": "Modèle ajouté.",
-      "viewCart": "Voir mon panier"
-    },
-    "loading": "Chargement du panier…",
-    "empty": {
-      "title": "Une place pour vos envies.",
-      "description": "Votre panier est vide. Découvrez les modèles de la collection."
-    },
-    "selection": "Votre sélection",
-    "summary": {
-      "title": "Récapitulatif",
-      "items": "Articles",
-      "notice": "Frais de transport régional et éventuelles prestations non inclus. Aucune transaction réelle.",
-      "checkout": "Préparer ma commande →",
-      "continueShopping": "Continuer ma sélection"
-    },
-    "removeLabel": "Retirer {name}"
-  },
   "products": {
     "inspiration": {
       "name": "Salon Inspiration — exemple",
@@ -615,15 +502,6 @@
       "description": "Des matières chaleureuses et des couleurs apaisantes pour une chambre qui invite au repos."
     }
   },
-  "favorites": {
-    "storageError": "Le stockage des favoris est bloqué dans ce navigateur.",
-    "empty": {
-      "title": "Gardez vos coups de cœur.",
-      "description": "Touchez le cœur sur une fiche du catalogue pour retrouver vos meubles ici."
-    },
-    "removeLabel": "Retirer {name} des favoris",
-    "addLabel": "Ajouter {name} aux favoris"
-  },
   "carousel": {
     "previousPhoto": "Photo précédente",
     "nextPhoto": "Photo suivante",
@@ -657,43 +535,8 @@
     "contactError": "Ajoutez un numéro de téléphone, un email ou un lien Facebook pour continuer.",
     "description": "Description *",
     "descriptionPlaceholder": "Précisez les dimensions, la quantité, les finitions et le lieu de livraison souhaités…",
-    "submitOrder": "Tester la demande de commande",
-    "submitQuote": "Tester la demande de devis"
-  },
-  "checkout": {
-    "loading": "Chargement de votre sélection…",
-    "empty": {
-      "title": "Choisissez d’abord votre meuble.",
-      "description": "Ajoutez un modèle au panier pour découvrir le parcours de commande."
-    },
-    "success": "Simulation terminée. Aucune commande n’a été créée, aucune information personnelle n’a été envoyée et aucun paiement n’a été effectué.",
-    "notice": "Aperçu du parcours uniquement. Utilisez des coordonnées fictives. Un compte avec téléphone sera obligatoire pour une vraie commande.",
-    "contact": {
-      "title": "01. Vos coordonnées",
-      "name": "Nom complet",
-      "namePlaceholder": "Exemple : Client Démo"
-    },
-    "delivery": {
-      "title": "02. Votre livraison",
-      "destination": "Destination",
-      "region": "Région — Faritra",
-      "address": "Adresse et repères",
-      "regionalAddress": "Région et point de réception souhaité",
-      "addressPlaceholder": "Coordonnées fictives pour cet aperçu",
-      "localNotice": "Livraison gratuite sous réserve de confirmation de la zone desservie.",
-      "regionalNotice": "Dépôt gratuit chez le transporteur à Antananarivo. Le trajet jusqu’à votre région est à votre charge, payé au transporteur."
-    },
-    "payment": {
-      "title": "03. Paiement",
-      "description": "Pour la fabrication : 50 % avant démarrage, puis solde à réception ou après montage inclus. En région, le solde est payé directement à l’entreprise par Mobile Money.",
-      "notice": "Les modalités des articles en stock et des paniers mixtes seront précisées avant toute commande réelle."
-    },
-    "submit": "Tester le récapitulatif",
-    "summary": {
-      "subtotal": "Sous-total illustratif",
-      "notice": "Hors frais de transport régional et prestations éventuelles.",
-      "editCart": "Modifier le panier →"
-    }
+    "submitOrder": "Envoyer la demande de commande",
+    "submitQuote": "Envoyer la demande de devis"
   },
   "contactForm": {
     "success": "Formulaire vérifié. Ceci est une démonstration : votre message n’a pas été envoyé ni enregistré.",
@@ -719,7 +562,6 @@
     "dimensions": "Dimensions indicatives",
     "material": "Matière illustrative",
     "availability": "Disponibilité simulée",
-    "notice": "Photos, caractéristiques et prix illustratifs. Le délai réel et les options seront précisés avec le catalogue définitif.",
-    "deliveryLink": "Livraison & modalités de commande →"
+    "notice": "Photos, caractéristiques et prix illustratifs. Le délai réel et les options seront précisés avec le catalogue définitif."
   }
 }

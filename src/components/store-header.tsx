@@ -5,7 +5,7 @@ import Link from "next/link";
 import { WhatsAppContact } from "@/components/social-links";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, UserRound, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useCatalog } from "@/features/catalog/provider";
 import { catalogGroups } from "@/features/catalog/furniture-categories";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -56,7 +56,6 @@ export function StoreHeader({ loading = false }: { loading?: boolean }) {
         <div className="retail-actions" onMouseEnter={() => setActive(null)} onFocus={() => setActive(null)}>
           <LanguageSwitcher />
           <WhatsAppContact showNumber/>
-          <Link className="retail-icon retail-account-mobile" href="/compte" aria-label={t("navigation.account")} onClick={close}><UserRound/></Link>
           <Button variant="ghost" size="icon" className="retail-icon retail-menu-toggle" type="button" aria-label={mobile ? t("navigation.closeMenu") : t("navigation.openMenu")} aria-expanded={mobile} aria-controls="retail-mobile-menu" onClick={() => setMobile(!mobile)}>{mobile ? <X/> : <Menu/>}</Button>
         </div>
       </div>
@@ -77,7 +76,6 @@ export function StoreHeader({ loading = false }: { loading?: boolean }) {
             </Accordion>
           : <Link href={item.href} key={item.label} onClick={close}>{t(item.label)}<ArrowRight size={17}/></Link>)}
         <WhatsAppContact/>
-        {[["navigation.findStore","/contact"],["navigation.help","/livraison-commandes"],["navigation.join","/compte?mode=inscription"],["navigation.account","/compte"]].map(([label,href])=><Link key={href} href={href} onClick={close} aria-current={path===href ? "page" : undefined}>{t(label)}</Link>)}
       </nav>}
     </header>
     {active !== null && <Button variant="ghost" type="button" className="retail-backdrop" tabIndex={-1} aria-label={t("navigation.closeMenu")} onClick={close}/>}

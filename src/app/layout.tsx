@@ -9,7 +9,6 @@ import "./globals.css";
 import "./store.css";
 import "./header.css";
 import "./company.css";
-import { CartProvider } from "@/features/cart/cart-provider";
 import { StoreHeader } from "@/components/store-header";
 import { StoreFooter } from "@/components/store-footer";
 import { getLocale, getMessages, getTranslations } from "@/i18n/server";
@@ -40,7 +39,18 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const t = await getTranslations();
   return (
     <html lang={locale} className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body><LocaleProvider locale={locale} messages={messages}><CatalogProvider value={catalog}><CartProvider><a className="skip-link" href="#main-content">{t("navigation.skip")}</a><Suspense fallback={<CatalogProvider value={{ products: [], categories: [], materials: [] }}><StoreHeader loading /></CatalogProvider>}><StoreHeader /></Suspense><main id="main-content">{children}</main><StoreFooter /></CartProvider></CatalogProvider></LocaleProvider></body>
+      <body>
+        <LocaleProvider locale={locale} messages={messages}>
+          <CatalogProvider value={catalog}>
+            <a className="skip-link" href="#main-content">{t("navigation.skip")}</a>
+            <Suspense fallback={<CatalogProvider value={{ products: [], categories: [], materials: [] }}><StoreHeader loading /></CatalogProvider>}>
+              <StoreHeader />
+            </Suspense>
+            <main id="main-content">{children}</main>
+            <StoreFooter />
+          </CatalogProvider>
+        </LocaleProvider>
+      </body>
     </html>
   );
 }

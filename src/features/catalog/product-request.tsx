@@ -56,7 +56,6 @@ export function ProductRequest({ productName }: { productName: string }) {
           <Dialog.Close render={<Button variant="ghost" size="icon" />} className="product-request-close" aria-label={t("requestForm.close")}><X aria-hidden="true" /></Dialog.Close>
         </div>
     <form id="product-request-form" className="store-form product-request-form" onSubmit={submit} aria-labelledby="product-request-title">
-      <p className="form-notice">{t("requestForm.notice")}</p>
       <fieldset className="product-request-contact" aria-describedby="request-contact-help" onChange={event => {
         setStatus("");
         if (event.currentTarget.form && hasContact(event.currentTarget.form)) setContactError(false);

@@ -77,7 +77,7 @@ export function CatalogView({ initialQuery = "", initialCategory = "Tous", initi
   }
   function reset() { selectFurnitureCategory(null); setQuery(""); setAvailability("all"); setPrice("all"); setMaterials([]); }
   return <div className="listing-page">
-    <div className="listing-promo"><span>{t("catalog.promo.description")}</span><Link href="/livraison-commandes">{t("catalog.promo.cta")}</Link></div>
+    <div className="listing-promo"><span>{t("catalog.promo.description")}</span><Link href="/contact">{t("common.actions.contact")}</Link></div>
     <section className="listing-container" aria-label={t("catalog.label")}>
       <div className="listing-sticky"><div className="listing-toolbar"><h1>{category === "Tous" ? t("catalog.allFurniture") : category} <span aria-live="polite">({loading ? "?" : filtered.length})</span></h1><div className="listing-controls">
         <Button variant="ghost" className="filter-toggle" type="button" aria-expanded={filtersVisible} aria-controls="catalog-filters" onClick={()=>setFiltersVisible(!filtersVisible)}>{filtersVisible ? t("catalog.filters.hide") : t("catalog.filters.show")}<SlidersHorizontal size={20}/></Button>

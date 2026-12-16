@@ -107,19 +107,21 @@ Les composants sont copies dans le projet et peuvent etre modifies. Le theme som
 Les styles de base sont places dans @layer base pour ne pas annuler les classes Tailwind.
 
 
-## Boutique de démonstration
+## Boutique
 
-Six pages principales : /, /catalogue, /selection, /commande, /livraison-commandes et /contact.
-Pages complémentaires : /panier et /produits/[slug].
-Nom « Maison » provisoire. Les produits, caractéristiques et prix sont fictifs.
-Le catalogue propose recherche, catégories, disponibilité et tri ; le panier de démonstration
-est conservé uniquement dans localStorage (identifiants et quantités, aucune donnée personnelle).
-Les formulaires ne transmettent et ne stockent aucune donnée personnelle ; leur confirmation
-indique explicitement la simulation. Aucun paiement, compte ou commande réel n'est disponible.
-Les données sont dans src/features/catalog/data.ts ; les styles de boutique dans src/app/store.css.
-Les règles de livraison et de paiement affichées reprennent le cahier des charges.
-Les photos locales sont des illustrations Unsplash et ne représentent pas des produits vendus.
-Neon et Cloudinary restent à connecter.
+Pages principales : `/`, `/catalogue`, `/a-propos`, `/realisations` et `/contact`.
+Les fiches produits sont accessibles sur `/catalogue/[slug]` ; les anciennes adresses
+`/produits/[slug]` redirigent vers ces fiches.
+
+Le catalogue propose recherche, catégories, matières, disponibilité et tri.
+Les boutons « Commander » et « Demander un devis » ouvrent un formulaire dans une modale
+sur chaque fiche produit. Aucun panier, compte client ou parcours de paiement n'est proposé.
+Les formulaires ne transmettent et ne stockent encore aucune demande ; leur confirmation
+indique explicitement la simulation. L'envoi reste à connecter.
+
+Le catalogue est lu depuis Aiven dans `src/features/catalog/server.ts`.
+Les types métier sont dans `src/features/catalog/data.ts` ; les styles de boutique dans
+`src/app/store.css`. Les photos locales de présentation sont des illustrations Unsplash.
 
 Photos d'illustration téléchargées depuis images.unsplash.com :
 - hero.jpg : photo-1600210492486-724fe5c67fb0
@@ -131,15 +133,11 @@ Photos d'illustration téléchargées depuis images.unsplash.com :
 
 ## Navigation de la boutique
 
-Le header comporte une barre de liens utiles, les catégories de meubles, un méga-menu
-accessible par survol, clic ou clavier (Entrée, flèche bas, Échap), une recherche,
-les favoris et le panier. Sur mobile, les catégories apparaissent dans un menu déroulant.
-Les filtres initiaux du catalogue acceptent q, categorie et disponibilite dans l'URL.
-La page /favoris conserve uniquement les identifiants des meubles dans le navigateur.
-La page /compte indique que l'authentification reste à implémenter ; aucun identifiant n'est collecté.
-« Trouver un magasin » mène à la page Contact, où les coordonnées sont encore à renseigner.
-Contrôles navigateur effectués sur Edge : menus, recherche, filtre de catégorie,
-persistance des favoris et absence de débordement du header à 390 px.
+Le header propose Accueil, À propos, Catalogue, Réalisations et Contact,
+ainsi que le sélecteur FR/MG et le contact WhatsApp.
+Les catégories du catalogue sont accessibles dans un méga-menu sur ordinateur
+et un menu déroulant sur mobile. Les filtres initiaux du catalogue acceptent
+`q`, `categorie` et `disponibilite` dans l'URL.
 
 ## Catalogue Aiven
 
