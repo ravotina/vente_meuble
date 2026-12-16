@@ -1,6 +1,6 @@
 # Vente et commande de meubles
 
-Base Next.js App Router, React et TypeScript strict. Le projet contient encore la page de démarrage ; la boutique, les commandes, le back-office et Neon ne sont pas implémentés.
+Boutique Next.js connectee a la base PostgreSQL Aiven de vente_meuble_admin. Les catalogues, categories et photos sont lus depuis cette base. Les commandes et formulaires de contact restent des demonstrations.
 
 ## Démarrer
 
@@ -140,3 +140,9 @@ La page /compte indique que l'authentification reste à implémenter ; aucun ide
 « Trouver un magasin » mène à la page Contact, où les coordonnées sont encore à renseigner.
 Contrôles navigateur effectués sur Edge : menus, recherche, filtre de catégorie,
 persistance des favoris et absence de débordement du header à 390 px.
+
+## Catalogue Aiven
+
+Copiez `.env.example` vers `.env.local`, puis renseignez `DATABASE_URL` et `AIVEN_CA_CERT_PATH` (chemin absolu du certificat CA). Utilisez la meme base que l’administration. Les migrations sont gerees dans `vente_meuble_admin`.
+
+La boutique ne cree aucune donnee exemple. Les categories alimentent le menu Catalogue et les filtres; les fiches affichent toutes les photos. Apres une modification dans l’administration, rechargez la boutique pour consulter les donnees actualisees. Les secrets restent cote serveur.

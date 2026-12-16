@@ -9,8 +9,10 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCart } from "@/features/cart/cart-provider";
-import { products, formatPrice } from "@/features/catalog/data";
+import { formatPrice } from "@/features/catalog/data";
+import { useCatalog } from "@/features/catalog/provider";
 export function CheckoutForm() {
+  const { products } = useCatalog();
   const t = useTranslations();
 
   const { items, ready } = useCart();

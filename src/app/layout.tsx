@@ -1,3 +1,6 @@
+import { getCatalog } from "@/features/catalog/server";
+import { CatalogProvider } from "@/features/catalog/provider";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import type { ReactNode } from "react";
@@ -31,12 +34,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const catalog = getCatalog();
   const locale = await getLocale();
   const messages = getMessages(locale);
   const t = await getTranslations();
   return (
     <html lang={locale} className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body><LocaleProvider locale={locale} messages={messages}><CartProvider><a className="skip-link" href="#main-content">{t("navigation.skip")}</a><StoreHeader /><main id="main-content">{children}</main><StoreFooter /></CartProvider></LocaleProvider></body>
+      <body><LocaleProvider locale={locale} messages={messages}><CatalogProvider value={catalog}><CartProvider><a className="skip-link" href="#main-content">{t("navigation.skip")}</a><Suspense fallback={<CatalogProvider value={{ products: [], categories: [], materials: [] }}><StoreHeader loading /></CatalogProvider>}><StoreHeader /></Suspense><main id="main-content">{children}</main><StoreFooter /></CartProvider></CatalogProvider></LocaleProvider></body>
     </html>
   );
 }

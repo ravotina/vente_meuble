@@ -3,10 +3,11 @@ import { useTranslations } from "@/i18n/provider";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { products } from "./data";
+import { useCatalog } from "@/features/catalog/provider";
 import { ProductCard } from "./product-card";
 import { useFavorites } from "./use-favorites";
 export function FavoritesView() {
+  const { products } = useCatalog();
   const t = useTranslations();
 
   const { favorites } = useFavorites();

@@ -4,8 +4,9 @@ import { useTranslations } from "@/i18n/provider";
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { products } from "./data";
-import { furnitureCategories } from "./furniture-categories";
+import { useCatalog } from "@/features/catalog/provider";
+import { catalogGroups } from "./furniture-categories";
+import { CatalogSkeleton } from "./catalog-skeleton";
 import { ProductCard } from "./product-card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -22,14 +23,13 @@ function subscribeViewport(callback: () => void) {
 }
 function mobileSnapshot() { return window.matchMedia("(max-width: 800px)").matches; }
 function serverSnapshot() { return false; }
-type Props = { initialQuery?: string; initialCategory?: string; initialAvailability?: string };
+type Props = { loading?: boolean; initialQuery?: string; initialCategory?: string; initialAvailability?: string };
 const priceRanges = [
   { value: "all", label: "catalog.price.all", min: 0, max: Infinity },
   { value: "under-million", label: "catalog.price.underMillion", min: 0, max: 999999 },
   { value: "one-two", label: "catalog.price.oneToTwoMillion", min: 1000000, max: 2000000 },
   { value: "over-two", label: "catalog.price.overTwoMillion", min: 2000001, max: Infinity },
 ];
-const categoryNames: Record<string,string> = { Tous: "catalog.allFurniture", Salons: "catalog.headings.livingRoom", Fauteuils: "furniture.categories.armchairs", Tables: "catalog.headings.diningRoom", Chambres: "catalog.headings.bedroom" };
 function categoryFilterValue(href: string) {
   return new URLSearchParams(href.split("?")[1]).get("categorie") ?? "Tous";
 }
@@ -37,7 +37,9 @@ function categorySubmenuId(name: string) {
   return `listing-subcategories-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 }
 
-export function CatalogView({ initialQuery = "", initialCategory = "Tous", initialAvailability = "all" }: Props) {
+export function CatalogView({ initialQuery = "", initialCategory = "Tous", initialAvailability = "all", loading = false }: Props) {
+  const { products, categories: databaseCategories, materials: databaseMaterials } = useCatalog();
+  const furnitureCategories = catalogGroups(databaseCategories);
   const t = useTranslations();
 
   const [category, setCategory] = useState(initialCategory);
@@ -59,8 +61,8 @@ export function CatalogView({ initialQuery = "", initialCategory = "Tous", initi
   const normalized = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const range = priceRanges.find(r => r.value === price)!;
   const filtered = products.filter(p =>
-    (category === "Tous" || p.category === category) &&
-    normalized([p.searchText, t(p.name), t(p.material)].join(" ")).includes(normalized(query.trim())) &&
+    (category === "Tous" || p.categories.includes(category)) &&
+    normalized([p.searchText, p.name, p.material].join(" ")).includes(normalized(query.trim())) &&
     (availability === "all" || p.madeToOrder === (availability === "order")) &&
     p.price >= range.min && p.price <= range.max &&
     (!materials.length || materials.some(material => p.materialTags.includes(material)))
@@ -77,19 +79,19 @@ export function CatalogView({ initialQuery = "", initialCategory = "Tous", initi
   return <div className="listing-page">
     <div className="listing-promo"><span>{t("catalog.promo.description")}</span><Link href="/livraison-commandes">{t("catalog.promo.cta")}</Link></div>
     <section className="listing-container" aria-label={t("catalog.label")}>
-      <div className="listing-sticky"><div className="listing-toolbar"><h1>{t(categoryNames[category])} <span aria-live="polite">({filtered.length})</span></h1><div className="listing-controls">
+      <div className="listing-sticky"><div className="listing-toolbar"><h1>{category === "Tous" ? t("catalog.allFurniture") : category} <span aria-live="polite">({loading ? "?" : filtered.length})</span></h1><div className="listing-controls">
         <Button variant="ghost" className="filter-toggle" type="button" aria-expanded={filtersVisible} aria-controls="catalog-filters" onClick={()=>setFiltersVisible(!filtersVisible)}>{filtersVisible ? t("catalog.filters.hide") : t("catalog.filters.show")}<SlidersHorizontal size={20}/></Button>
         <div className="listing-sort"><span className="sr-only">{t("catalog.sort.label")}</span><Select items={{ selection: t("catalog.sort.selection"), asc: t("catalog.sort.ascending"), desc: t("catalog.sort.descending") }} value={sort} onValueChange={value=>setSort(value ?? "selection")}><SelectTrigger aria-label={t("catalog.sort.label")} className="catalog-select-trigger"><SelectValue/></SelectTrigger><SelectContent className="catalog-select-content"><SelectItem value="selection">{t("catalog.sort.selection")}</SelectItem><SelectItem value="asc">{t("catalog.sort.ascending")}</SelectItem><SelectItem value="desc">{t("catalog.sort.descending")}</SelectItem></SelectContent></Select></div>
       </div></div>
       <div className="listing-mobile-category-menu" onMouseLeave={()=>setActiveCategoryMenu(null)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setActiveCategoryMenu(null);}}>
         <div className="listing-mobile-categories" aria-label={t("catalog.mobile.categories")}>
           <Button variant="ghost" type="button" aria-pressed={selectedFurnitureCategory===null} onMouseEnter={()=>setActiveCategoryMenu(null)} onFocus={()=>setActiveCategoryMenu(null)} onClick={()=>selectFurnitureCategory(null)}>{t("catalog.allFurniture")}</Button>
-          {furnitureCategories.map(group=><Button variant="ghost" type="button" key={group.name} aria-pressed={selectedFurnitureCategory===group.name} aria-expanded={activeCategoryMenu===group.name} onMouseEnter={()=>setActiveCategoryMenu(group.name)} onFocus={()=>setActiveCategoryMenu(group.name)} onClick={()=>{setSelectedFurnitureCategory(group.name);setCategory(categoryFilterValue(group.href));setActiveCategoryMenu(activeCategoryMenu===group.name?null:group.name);}}>{t(group.name)}</Button>)}
+          {furnitureCategories.map(group=><Button variant="ghost" type="button" key={group.name} aria-pressed={selectedFurnitureCategory===group.name} aria-expanded={activeCategoryMenu===group.name} onMouseEnter={()=>setActiveCategoryMenu(group.name)} onFocus={()=>setActiveCategoryMenu(group.name)} onClick={()=>{setSelectedFurnitureCategory(group.name);setCategory(categoryFilterValue(group.href));setActiveCategoryMenu(activeCategoryMenu===group.name?null:group.name);}}>{group.name}</Button>)}
         </div>
         {activeCategoryGroups.length>0 && <nav className="listing-category-submenu" aria-label={t("catalog.subcategoriesLabel", { name: t(activeCategoryMenu ?? "") })}>
           {activeCategoryGroups.map(group=><section key={group.name}>
             <h2>{t(group.name)}</h2>
-            <ul>{group.items.map(item=><li key={item}><Link href={group.href} onClick={()=>setActiveCategoryMenu(null)}>{t(item)}</Link></li>)}</ul>
+            <ul>{group.items.map(item=><li key={item}><Link href={group.href} onClick={()=>setActiveCategoryMenu(null)}>{item}</Link></li>)}</ul>
           </section>)}
         </nav>}
       </div>
@@ -123,12 +125,12 @@ export function CatalogView({ initialQuery = "", initialCategory = "Tous", initi
           <Accordion multiple defaultValue={["availability","price"]} className="listing-filter-accordion">
             <AccordionItem value="availability" className="listing-filter-group"><AccordionTrigger className="listing-filter-trigger">{t("catalog.filters.availability")}</AccordionTrigger><AccordionContent className="listing-filter-content"><RadioGroup aria-label={t("catalog.filters.availability")} value={availability} onValueChange={value=>setAvailability(value ?? "all")} className="listing-filter-options">{[["all","common.allOptions"],["stock","common.availability.inStock"],["order","navigation.customOrder"]].map(([value,label])=><Label className="listing-filter-choice" key={value}><RadioGroupItem value={value} className="catalog-radio"/>{t(label)}</Label>)}</RadioGroup></AccordionContent></AccordionItem>
             <AccordionItem value="price" className="listing-filter-group"><AccordionTrigger className="listing-filter-trigger">{t("catalog.filters.price")}</AccordionTrigger><AccordionContent className="listing-filter-content"><RadioGroup aria-label={t("catalog.price.label")} value={price} onValueChange={value=>setPrice(value ?? "all")} className="listing-filter-options">{priceRanges.map(r=><Label className="listing-filter-choice" key={r.value}><RadioGroupItem value={r.value} className="catalog-radio"/>{t(r.label)}</Label>)}</RadioGroup></AccordionContent></AccordionItem>
-            <AccordionItem value="materials" className="listing-filter-group"><AccordionTrigger className="listing-filter-trigger">{t("catalog.filters.materials")}</AccordionTrigger><AccordionContent className="listing-filter-content"><div className="listing-filter-options">{[["bois","catalog.materials.wood"],["textile","catalog.materials.textile"]].map(([value,label])=><Label className="listing-filter-choice" key={value}><Checkbox checked={materials.includes(value)} onCheckedChange={checked=>setMaterials(previous=>checked ? (previous.includes(value) ? previous : [...previous,value]) : previous.filter(item=>item!==value))} className="catalog-checkbox"/>{t(label)}</Label>)}</div></AccordionContent></AccordionItem>
+            <AccordionItem value="materials" className="listing-filter-group"><AccordionTrigger className="listing-filter-trigger">{t("catalog.filters.materials")}</AccordionTrigger><AccordionContent className="listing-filter-content"><div className="listing-filter-options">{databaseMaterials.map(({ id: value, name: label })=><Label className="listing-filter-choice" key={value}><Checkbox checked={materials.includes(value)} onCheckedChange={checked=>setMaterials(previous=>checked ? (previous.includes(value) ? previous : [...previous,value]) : previous.filter(item=>item!==value))} className="catalog-checkbox"/>{label}</Label>)}{!loading && databaseMaterials.length === 0 && <p className="text-sm text-muted-foreground">Aucune matière disponible.</p>}</div></AccordionContent></AccordionItem>
           </Accordion>
-          <p className="listing-disclaimer">{t("catalog.demoTitle")}<br/>{t("catalog.demoDescription")}</p>
+
         </aside>}
         <div className="listing-results" aria-label={t("catalog.resultsLabel")}>
-          {filtered.length ? <div className="listing-grid">{filtered.map(p=><ProductCard key={p.slug} product={p} listing/>)}</div> : <div className="empty-state"><h2>{t("catalog.empty.title")}</h2><p>{t("catalog.empty.description")}</p><Button className="pill dark" type="button" onClick={reset}>{t("catalog.filters.reset")}</Button></div>}
+          {loading ? <CatalogSkeleton listing /> : filtered.length ? <div className="listing-grid">{filtered.map(p=><ProductCard key={p.slug} product={p} listing/>)}</div> : <div className="empty-state"><h2>{t("catalog.empty.title")}</h2><p>{t("catalog.empty.description")}</p><Button className="pill dark" type="button" onClick={reset}>{t("catalog.filters.reset")}</Button></div>}
         </div>
       </div>
     </section>

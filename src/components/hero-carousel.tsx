@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 
 const slides = [
-  { src: "/images/hero.jpg", alt: "common.images.livingRoom" },
+  { src: "/images/maison-hero.jpg", alt: "common.images.livingRoom" },
   { src: "/images/dining.jpg", alt: "common.images.diningRoom" },
   { src: "/images/bedroom.jpg", alt: "common.images.bedroom" },
 ];

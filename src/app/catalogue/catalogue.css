@@ -34,7 +34,7 @@
 .listing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 20px}
 .listing-results{min-width:0}
 .listing-grid .product-photo{aspect-ratio:1/1;background:#eee}
-.listing-grid .product-photo img{object-fit:cover}
+.listing-grid .product-photo img{object-fit:contain;object-position:center}
 .listing-grid .product-tag,.listing-grid .product-arrow{display:none}
 .listing-grid .product-info{display:block;padding-top:16px}
 .listing-grid .product-info .eyebrow{display:none}

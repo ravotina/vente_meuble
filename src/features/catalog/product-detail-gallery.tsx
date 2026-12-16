@@ -10,19 +10,19 @@ export function ProductDetailGallery({ product }: { product: Product }) {
   const t = useTranslations();
 
   const photos = Array.from(new Map([
-    { src: product.image, alt: t("carousel.illustrationAlt", { name: t(product.name) }) },
+    { src: product.image, alt: t("carousel.illustrationAlt", { name: product.name }) },
     ...(product.images ?? []),
   ].map(photo => [photo.src, photo])).values());
 
   const photoView = (photo: typeof photos[number], index: number) => (
     <div className="detail-photo">
-      <Image src={photo.src} alt={t(photo.alt)} fill preload={index === 0} sizes="(max-width: 850px) 88vw, 50vw" />
+      <Image src={photo.src} alt={photo.alt} fill preload={index === 0} sizes="(max-width: 850px) 88vw, 50vw" />
     </div>
   );
 
-  if (photos.length === 1) return photoView(photos[0], 0);
+  if (photos.length === 1) return <div className="detail-gallery">{photoView(photos[0], 0)}</div>;
 
-  return <Carousel opts={{ loop: true }} className="detail-gallery" aria-label={t("carousel.photosLabel", { name: t(product.name) })}>
+  return <Carousel opts={{ loop: true }} className="detail-gallery" aria-label={t("carousel.photosLabel", { name: product.name })}>
     <CarouselContent className="product-gallery-track">
       {photos.map((photo, index) => <CarouselItem key={photo.src} className="product-gallery-slide" aria-label={t("carousel.photoPosition", { index: index + 1, count: photos.length })}>
         {photoView(photo, index)}
